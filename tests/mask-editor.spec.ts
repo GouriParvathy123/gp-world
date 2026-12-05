@@ -1,0 +1,93 @@
+import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
+test('private API exposes only registered native frames and rejects unsafe saves', async ({ request }) => {
+    const response = await request.get('/api/mask-editor');
+    expect(response.ok()).toBeTruthy();
+    const { frames } = await response.json();
+    expect(frames).toHaveLength(59);
+    const art = await request.get('/api/mask-editor?id=seated-0');
+    expect(art.headers()['x-source-hash']).toMatch(/^[a-f0-9]{64}$/);
+    expect(await sharp(await art.body()).metadata()).toMatchObject({ width: 1254, height: 1254 });
+    expect((await request.get('/api/mask-editor?id=../../package.json')).status()).toBe(400);
+    expect((await request.post('/api/mask-editor', { headers: { origin: 'https://example.com' }, data: {} })).status()).toBe(404);
+    const origin = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3000').origin;
+    const png = 'data:image/png;base64,' + (await sharp({ create: { width: 1, height: 1, channels: 4, background: 'red' } }).png().toBuffer()).toString('base64');
+    const bad = await request.post('/api/mask-editor', { headers: { origin }, data: { id: 'seated-0', png, sourceHash: art.headers()['x-source-hash'] } });
+    expect(bad.status()).toBe(400);
+    expect((await bad.json()).error).toContain('dimensions');
+    const stale = await request.post('/api/mask-editor', { headers: { origin }, data: { id: 'seated-0', png, sourceHash: 'wrong' } });
+    expect(stale.status()).toBe(400);
+    expect((await stale.json()).error).toContain('Source changed');
+});
+test('brush, eraser, history, seeds, preview, copy, pan and native-size save', async ({ page }) => {
+    const art = await sharp({ create: { width: 512, height: 512, channels: 4, background: '#e8d8bb' } }).png().toBuffer(), empty = await sharp({ create: { width: 512, height: 512, channels: 4, background: '#00000000' } }).png().toBuffer();
+    let png = empty;
+    const saved: Record<string, unknown>[] = [];
+    await page.route('**/api/mask-editor*', async (route) => {
+        const req = route.request(), u = new URL(req.url());
+        if (req.method() === 'POST') {
+            const body = req.postDataJSON();
+            saved.push(body);
+            png = Buffer.from(body.png.split(',')[1], 'base64');
+            await route.fulfill({ json: { id: body.id, reviewed: body.reviewed } });
+            return;
+        }
+        if (!u.searchParams.has('id')) {
+            await route.fulfill({ json: { frames: [{ id: 'test-0', frame: { w: 512, h: 512 }, reviewed: false }, { id: 'test-1', frame: { w: 512, h: 512 }, reviewed: false }] } });
+            return;
+        }
+        await route.fulfill({ body: u.searchParams.get('kind') === 'mask' ? png : art, contentType: 'image/png', headers: { 'X-Source-Hash': 'test-source' } });
+    });
+    await page.goto('/mask-editor');
+    const editor = page.locator('.mask-workbench'), status = editor.getByRole('status'), canvas = editor.locator('canvas');
+    await expect(status).toContainText('loaded at native dimensions');
+    const pixel = () => canvas.evaluate(c => Array.from((c as HTMLCanvasElement).getContext('2d')!.getImageData(150, 150, 1, 1).data));
+    const stroke = async () => { const b = (await canvas.boundingBox())!; await page.mouse.move(b.x + b.width * 150 / 512, b.y + b.height * 150 / 512); await page.mouse.down(); await page.mouse.move(b.x + b.width * 170 / 512, b.y + b.height * 150 / 512, { steps: 6 }); await page.mouse.up(); };
+    const original = await pixel();
+    await stroke();
+    const painted = await pixel();
+    expect(painted).not.toEqual(original);
+    await editor.getByRole('button', { name: 'Undo', exact: true }).click();
+    expect(await pixel()).toEqual(original);
+    await editor.getByRole('button', { name: 'Redo', exact: true }).click();
+    expect(await pixel()).toEqual(painted);
+    await editor.getByLabel('Tool', { exact: true }).selectOption('erase');
+    await stroke();
+    expect(await pixel()).toEqual(original);
+    await editor.getByRole('button', { name: 'Undo', exact: true }).click();
+    expect(await pixel()).toEqual(painted);
+    // Rendering controls must preserve the in-memory edits.
+    await editor.getByLabel('Overlay opacity').fill('0.7');
+    await editor.getByLabel('Recolour preview', { exact: true }).check();
+    const preview = await pixel();
+    expect(preview).not.toEqual(original);
+    expect(preview).not.toEqual(painted);
+    await editor.getByLabel('Recolour preview', { exact: true }).uncheck();
+    await editor.getByLabel('Tool', { exact: true }).selectOption('positive seed');
+    await canvas.click({ position: { x: 220 * .6, y: 220 * .6 } });
+    await editor.getByLabel('Tool', { exact: true }).selectOption('negative seed');
+    await canvas.click({ position: { x: 350 * .6, y: 350 * .6 } });
+    await expect(editor.getByRole('button', { name: 'Clear seeds (2)' })).toBeVisible();
+    await editor.getByRole('button', { name: 'Grow from positive seeds' }).click();
+    await expect(status).toContainText('not SAM');
+    await editor.getByRole('button', { name: 'Save corrected mask' }).click();
+    await expect(status).toContainText('Saved test-0');
+    expect(saved[0].reviewed).toBe(false);
+    expect(await sharp(png).metadata()).toMatchObject({ width: 512, height: 512 });
+    const raw = await sharp(png).ensureAlpha().raw().toBuffer();
+    expect(raw[(220 * 512 + 220) * 4]).toBe(255);
+    expect(raw[(350 * 512 + 350) * 4 + 3]).toBe(0);
+    await editor.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(status).toContainText('test-1 loaded');
+    await editor.getByLabel('Copy mask from frame').selectOption('test-0');
+    await editor.getByRole('button', { name: 'Copy mask', exact: true }).click();
+    await expect(editor).toContainText('Unsaved edits');
+    await editor.getByLabel('Zoom', { exact: true }).fill('2');
+    await editor.getByLabel('Tool', { exact: true }).selectOption('pan');
+    await canvas.hover({ position: { x: 300, y: 150 } });
+    await page.mouse.down();
+    await page.mouse.move(200, 300);
+    await page.mouse.up();
+    expect(await editor.locator('.mask-viewport').evaluate(e => e.scrollLeft + e.scrollTop)).toBeGreaterThan(0);
+    await page.screenshot({ path: 'private/assets/character-wardrobe/editor-review/editor-controls-tested.png', fullPage: true });
+});
