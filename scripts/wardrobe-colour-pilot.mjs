@@ -1,0 +1,21 @@
+// Offline visual pilot only. Does not alter the appearance catalogue or original art.
+import sharp from 'sharp';
+import {mkdir,writeFile} from 'node:fs/promises';
+const dir='private/assets/character-wardrobe/phase2-pilot';await mkdir(dir,{recursive:true});
+const cases=[['Seated','private/assets/gp-world-3/masters/character/seated.png',dir+'/../masters/seated-mask-rejected.png',null],['Standing',dir+'/standing-original.png',dir+'/standing-mask-generated.png',null],['Walk frame 1','private/assets/gp-world-3/masters/character/walk.png',dir+'/../masters/walk-mask-candidate.png',{left:0,top:0,width:512,height:512}],['Walk frame 3','private/assets/gp-world-3/masters/character/walk.png',dir+'/../masters/walk-mask-candidate.png',{left:1024,top:0,width:512,height:512}]];
+const colours=[['Original',null],['Vanilla cream','#E8D8BB'],['Forest green','#405E49'],['Dusty rose','#C38E98'],['Lavender','#A79ABF'],['Burgundy','#783E4D'],['Powder blue','#98B5CB']];
+const tile=240,height=300,overlays=[],review=[],report=[];
+function label(text,w=240,h=35){return Buffer.from(`<svg width="${w}" height="${h}"><rect width="100%" height="100%" fill="#eee6d6"/><text x="10" y="22" font-family="sans-serif" font-size="14" fill="#30291f">${text}</text></svg>`);}
+for(let row=0;row<cases.length;row++){
+ const [name,source,mask,rect]=cases[row],meta=await sharp(source).metadata();let sourceImage=sharp(source);if(rect)sourceImage=sourceImage.extract(rect);const {data,info}=await sourceImage.ensureAlpha().raw().toBuffer({resolveWithObject:true});let maskImage=sharp(mask).resize(meta.width,meta.height,{fit:'fill'});const wholeMask=await maskImage.png().toBuffer();const {data:m}=await (rect?sharp(wholeMask).extract(rect):sharp(wholeMask)).ensureAlpha().raw().toBuffer({resolveWithObject:true});const clean=Buffer.alloc(data.length);let topPixels=0,bottomPixels=0;
+ for(let i=0;i<data.length;i+=4){const top=m[i]>160&&m[i]>m[i+1]*2&&m[i]>m[i+2]*2,bottom=m[i+1]>160&&m[i+1]>m[i]*2&&m[i+1]>m[i+2]*2;if(m[i+3]<220||data[i+3]<220)continue;if(top){clean[i]=255;clean[i+3]=255;topPixels++;}else if(bottom){clean[i+1]=255;clean[i+3]=255;bottomPixels++;}}
+ await sharp(clean,{raw:{...info,channels:4}}).png().toFile(`${dir}/${row}-regions-candidate.png`);
+ for(let col=0;col<colours.length;col++){const [colour,hex]=colours[col],output=Buffer.from(data);if(hex){const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));for(let i=0;i<output.length;i+=4)if(clean[i]){const luminance=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2],shade=luminance/210;for(let c=0;c<3;c++)output[i+c]=Math.max(0,Math.min(255,Math.round(rgb[c]*shade)));}}
+ let protectedChanged=0;for(let i=0;i<data.length;i+=4)if(!clean[i]&&(output[i]!==data[i]||output[i+1]!==data[i+1]||output[i+2]!==data[i+2]||output[i+3]!==data[i+3]))protectedChanged++;if(protectedChanged)throw Error('Pixels outside top mask changed');
+ const png=await sharp(output,{raw:{...info,channels:4}}).png().toBuffer();await writeFile(`${dir}/${row}-${col}.png`,png);overlays.push({input:await sharp(png).resize(tile,255,{fit:'contain',background:'#f4eee2'}).flatten({background:'#f4eee2'}).png().toBuffer(),left:col*tile,top:row*height+35});overlays.push({input:label(`${name} / ${colour}`),left:col*tile,top:row*height});report.push({name,colour,topPixels,bottomPixels,changedOutsideTopMask:protectedChanged});
+ }
+ const maskRaw=Buffer.from(clean);for(let i=3;i<maskRaw.length;i+=4)maskRaw[i]*=.45;const composite=await sharp(data,{raw:{...info,channels:4}}).composite([{input:maskRaw,raw:{...info,channels:4}}]).png().toBuffer();review.push({input:await sharp(composite).resize(400,400,{fit:'contain',background:'#eee'}).flatten({background:'#eee'}).png().toBuffer(),left:row*400,top:35});review.push({input:label(name,400),left:row*400,top:0});
+}
+await sharp({create:{width:tile*colours.length,height:height*cases.length,channels:4,background:'#f4eee2'}}).composite(overlays).png().toFile(dir+'/comparison.png');
+await sharp({create:{width:1600,height:435,channels:4,background:'#eee'}}).composite(review).png().toFile(dir+'/mask-review.png');
+await writeFile(dir+'/verification.json',JSON.stringify({status:'Pilot only; visual approval required; semantic accuracy is not established by unchanged-outside-mask checks',report},null,2));console.log('Pilot saved; application colours remain disabled.');

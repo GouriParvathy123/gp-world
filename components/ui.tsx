@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+export function ArrowLink({ href, children, primary=false }: {href:string;children:React.ReactNode;primary?:boolean}) {return <Link href={href} className={primary ? 'button-primary magnetic' : 'text-link'}>{children}{primary ? <ArrowUpRight size={18}/> : <ArrowRight size={17}/>}</Link>;}
+export function SectionHeading({label,title,italic,children}:{label:string;title:string;italic?:string;children?:React.ReactNode}) {return <div className="section-heading" data-reveal><div><span className="eyebrow">{label}</span><h2>{title} {italic && <em>{italic}</em>}</h2></div>{children}</div>;}
+export function PageHeading({number,label,title,italic,description}:{number:string;label:string;title:string;italic?:string;description:string}) {return <div className="page-heading"><span className="eyebrow"><span className="accent">{number} /</span> {label}</span><h1>{title}<br/>{italic && <em>{italic}</em>}</h1><p>{description}</p><div className="heading-rule"><span>GOURI’S WORLD</span><span>SCROLL TO EXPLORE ↓</span></div></div>;}
+export function Tags({items}:{items:string[]}) {return <div className="tags">{items.map(t=><span key={t}>{t}</span>)}</div>;}

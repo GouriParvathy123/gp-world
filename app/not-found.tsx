@@ -1,0 +1,2 @@
+import { ArrowLink } from '@/components/ui';
+export default function NotFound(){return <main id="main" className="not-found section-pad"><span className="eyebrow">404 / A LITTLE OFF THE MAP</span><h1>Curiosity takes<br/><em>unexpected turns.</em></h1><p>This path doesn’t lead to a page. There’s plenty more to explore back in the studio.</p><ArrowLink href="/" primary>Back to my world</ArrowLink></main>;}

@@ -1,0 +1,232 @@
+[
+  {
+    "route": "/",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/my-work",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/connect",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/resume",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/projects/bluetooth-low-energy-discoverer",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground/MQTT Laboratory",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground/Signal Playground",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground/Virtual Device Lab",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground/Connect the Circuit",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/playground/AI Corner",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Profile",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Career",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Projects",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Skills",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Knowledge",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Achievements",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Gallery",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Resume",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Terminal",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Music",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Settings",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "Inventory",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "/",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/my-work",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/connect",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/resume",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/projects/bluetooth-low-energy-discoverer",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground/MQTT Laboratory",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground/Signal Playground",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground/Virtual Device Lab",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground/Connect the Circuit",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/playground/AI Corner",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Profile",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Career",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Projects",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Skills",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Knowledge",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Achievements",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Gallery",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Resume",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Terminal",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Music",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "GouriOS Settings",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "Inventory",
+    "theme": "dark",
+    "violations": []
+  }
+]

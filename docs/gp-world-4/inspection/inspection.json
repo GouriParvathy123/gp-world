@@ -1,0 +1,124 @@
+[
+  {
+    "width": 1366,
+    "progress": 0.1111111111111111,
+    "bounds": "{\"left\":435.593921875,\"top\":303.98470803587054,\"right\":718.2492031249999,\"bottom\":586.6399892858705}",
+    "scene": "{\"width\":1366,\"height\":700}",
+    "action": "seated",
+    "rect": {
+      "x": 0,
+      "y": 68,
+      "width": 1366,
+      "height": 700,
+      "top": 68,
+      "right": 1366,
+      "bottom": 768,
+      "left": 0
+    },
+    "chapter": "1",
+    "over": false
+  },
+  {
+    "width": 1366,
+    "progress": 0.3022222222222222,
+    "bounds": "{\"left\":446.93465279626463,\"top\":297.29500845982733,\"right\":803.9729027962646,\"bottom\":654.3332584598273}",
+    "scene": "{\"width\":1366,\"height\":700}",
+    "action": "walk",
+    "rect": {
+      "x": 0,
+      "y": 68,
+      "width": 1366,
+      "height": 700,
+      "top": 68,
+      "right": 1366,
+      "bottom": 768,
+      "left": 0
+    },
+    "chapter": "3",
+    "over": false
+  },
+  {
+    "width": 1366,
+    "progress": 0.4444444444444444,
+    "bounds": "{\"left\":60.957750000000004,\"top\":279.7462060488194,\"right\":417.996,\"bottom\":636.7844560488194}",
+    "scene": "{\"width\":1366,\"height\":700}",
+    "action": "electronics",
+    "rect": {
+      "x": 0,
+      "y": 68,
+      "width": 1366,
+      "height": 700,
+      "top": 68,
+      "right": 1366,
+      "bottom": 768,
+      "left": 0
+    },
+    "chapter": "4",
+    "over": false
+  },
+  {
+    "width": 1366,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "progress": 0.1111111111111111,
+    "bounds": "{\"left\":122.32939814814814,\"top\":177.8429580765501,\"right\":267.67060185185187,\"bottom\":323.1841617802538}",
+    "scene": "{\"width\":390,\"height\":403}",
+    "action": "seated",
+    "rect": {
+      "x": 0,
+      "y": 64,
+      "width": 390,
+      "height": 403,
+      "top": 64,
+      "right": 390,
+      "bottom": 467,
+      "left": 0
+    },
+    "chapter": "1",
+    "over": false
+  },
+  {
+    "width": 390,
+    "progress": 0.3022222222222222,
+    "bounds": "{\"left\":103.20555555555556,\"top\":173.92902403768926,\"right\":286.7944444444444,\"bottom\":357.5179129265781}",
+    "scene": "{\"width\":390,\"height\":403}",
+    "action": "walk",
+    "rect": {
+      "x": 0,
+      "y": 64,
+      "width": 390,
+      "height": 403,
+      "top": 64,
+      "right": 390,
+      "bottom": 467,
+      "left": 0
+    },
+    "chapter": "3",
+    "over": false
+  },
+  {
+    "width": 390,
+    "progress": 0.4444444444444444,
+    "bounds": "{\"left\":31.34444444444449,\"top\":165.47870800067756,\"right\":214.93333333333337,\"bottom\":349.06759688956646}",
+    "scene": "{\"width\":390,\"height\":403}",
+    "action": "electronics",
+    "rect": {
+      "x": 0,
+      "y": 64,
+      "width": 390,
+      "height": 403,
+      "top": 64,
+      "right": 390,
+      "bottom": 467,
+      "left": 0
+    },
+    "chapter": "4",
+    "over": false
+  },
+  {
+    "width": 390,
+    "errors": []
+  }
+]

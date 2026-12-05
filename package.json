@@ -1,0 +1,41 @@
+{
+  "name": "gouri-interactive-engineer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/next-local.mjs dev",
+    "build": "node scripts/next-local.mjs build",
+    "start": "node scripts/next-local.mjs start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/instrument-serif": "^5.2.6",
+    "@fontsource/manrope": "^5.2.8",
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.0",
+    "gsap": "^3.14.2",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.23.24",
+    "next": "^16.0.0",
+    "pixi.js": "^8.23.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^5.9.3"
+  }
+}

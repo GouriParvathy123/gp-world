@@ -1,0 +1,6 @@
+import {chromium} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({channel:'chrome',headless:true}),results=[];
+try{const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});await page.goto('http://127.0.0.1:3001');await page.locator('canvas[data-renderer=illustrated-2d]').waitFor({timeout:60000});
+for(let chapter=0;chapter<9;chapter++){const dot=await page.locator('.chapter-dots button').nth(chapter).boundingBox();await page.mouse.click(dot.x+dot.width/2,dot.y+dot.height/2);await page.waitForTimeout(1800);const state=await page.evaluate(chapter=>{const root=document.querySelector('.world-experience'),section=document.querySelector(`#chapter-${chapter}`);return {chapter,y:scrollY,p:document.querySelector('canvas').dataset.storyProgress,header:getComputedStyle(document.documentElement).getPropertyValue('--header-height'),innerHeight,rootTop:root.getBoundingClientRect().top,rootHeight:root.offsetHeight,sectionTop:section.getBoundingClientRect().top,sections:[...document.querySelectorAll('.story-chapter')].map(s=>({id:s.id,top:s.offsetTop,height:s.offsetHeight}))};},chapter);results.push(state);console.log(JSON.stringify(state));}
+}finally{await browser.close();}await writeFile('docs/gp-world-3.1/mobile-scroll.json',JSON.stringify(results,null,2));

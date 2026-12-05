@@ -1,0 +1,80 @@
+{
+  "samples": [
+    {
+      "action": "seated",
+      "frame": "0,0",
+      "progress": "0",
+      "x": "795",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "sit",
+      "frame": "1024,512",
+      "progress": "0.32015873015873014",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "0,0",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "512,0",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "512,0",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "1024,0",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "1024,0",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    },
+    {
+      "action": "type",
+      "frame": "0,512",
+      "progress": "0.3333333333333333",
+      "x": "1030",
+      "hidden": false,
+      "motion": false,
+      "quality": "system"
+    }
+  ],
+  "continuous": true,
+  "positionStable": false,
+  "stationaryContinuous": true,
+  "stationaryPositionStable": true
+}

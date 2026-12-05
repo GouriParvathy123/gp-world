@@ -1,0 +1,92 @@
+[
+  {
+    "theme": "dark",
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/about",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/experience",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/skills",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/projects",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/lab",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/creative",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/learning",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "route": "/contact",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/about",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/experience",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/skills",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/projects",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/lab",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/creative",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/learning",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "route": "/contact",
+    "violations": []
+  }
+]

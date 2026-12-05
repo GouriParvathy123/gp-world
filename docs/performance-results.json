@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 1663.3000000715256,
+    "fcp": 1644,
+    "lcp": 1644,
+    "cls": 0.008256665212372203,
+    "domContentLoaded": 245.20000004768372,
+    "resources": 27,
+    "transferBytes": 625085,
+    "externalOrigins": []
+  },
+  {
+    "width": 390,
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 1152.3999999761581,
+    "fcp": 452,
+    "lcp": 452,
+    "cls": 0.016111527303774537,
+    "domContentLoaded": 75.19999992847443,
+    "resources": 23,
+    "transferBytes": 615674,
+    "externalOrigins": []
+  }
+]

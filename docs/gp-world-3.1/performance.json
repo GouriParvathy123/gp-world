@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "measurementScope": "Window resource timings exclude worker fetches; one local observation, not a cold-device benchmark.",
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 4957.800000071526,
+    "firstIllustratedFrameMs": 3926.6,
+    "fcp": 2476,
+    "lcp": 2476,
+    "cls": 0.0006786500681182485,
+    "domContentLoaded": 756.2000000476837,
+    "resources": 43,
+    "windowResourceTransferBytes": 749726,
+    "observedExternalPageOrigins": []
+  },
+  {
+    "width": 390,
+    "measurementScope": "Window resource timings exclude worker fetches; one local observation, not a cold-device benchmark.",
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 2617.8000000715256,
+    "firstIllustratedFrameMs": 1965.6,
+    "fcp": 512,
+    "lcp": 512,
+    "cls": 0.013867530358944698,
+    "domContentLoaded": 384.3000000715256,
+    "resources": 43,
+    "windowResourceTransferBytes": 749726,
+    "observedExternalPageOrigins": []
+  }
+]

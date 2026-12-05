@@ -1,0 +1,14 @@
+{
+  "format": "GLB 2",
+  "bytes": 1689752,
+  "meshes": 83,
+  "animations": [
+    "walk",
+    "wave",
+    "sit",
+    "type",
+    "blink",
+    "look-around"
+  ],
+  "source": "Original procedural character joint hierarchy. Runtime uses the same source rig with additional procedural actions."
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 3289.5,
+    "firstIllustratedFrameMs": 2756.8,
+    "fcp": 1568,
+    "lcp": 1568,
+    "cls": 0.001425386774510513,
+    "domContentLoaded": 437.2999999523163,
+    "resources": 42,
+    "windowResourceTransferBytes": 772094,
+    "observedExternalPageOrigins": [],
+    "measurementScope": "Window resource timings do not include every Pixi worker fetch. Timings are local observations, not a cold-device benchmark."
+  },
+  {
+    "width": 390,
+    "environment": "Local production server; headless installed Chrome; no CPU/network throttling; single fresh context; reduced motion",
+    "canvasVisibleMs": 2160.3000000715256,
+    "firstIllustratedFrameMs": 1648.3,
+    "fcp": 584,
+    "lcp": 584,
+    "cls": 0.0014224292976261852,
+    "domContentLoaded": 72.40000009536743,
+    "resources": 42,
+    "windowResourceTransferBytes": 772094,
+    "observedExternalPageOrigins": [],
+    "measurementScope": "Window resource timings do not include every Pixi worker fetch. Timings are local observations, not a cold-device benchmark."
+  }
+]
