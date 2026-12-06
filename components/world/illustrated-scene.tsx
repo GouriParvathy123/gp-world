@@ -4,7 +4,7 @@ import {Application,Assets,Container,Sprite,Texture,Rectangle,Graphics} from 'pi
 import {studioManifest as manifest,characterWorldScale,walkSpeed,type Point2,type AnimationName} from '@/content/illustrated-world';
 import {cinematicCamera,CharacterAnimationController,moveSprite,canStand,findSpritePath,storyPose,frameAt} from '@/lib/illustrated-engine';
 import {useAppearance} from '../game/appearance-state';
-import {resolveAppearance} from '@/content/appearance';
+import {resolveAppearanceClips,outfitId} from '@/content/appearance';
 import {type ZoneId} from '@/content/world';
 import {useGame} from '../game/game-state';
 import {useTheme} from '../theme';
@@ -17,10 +17,11 @@ export default function IllustratedScene(props:Props){
   const live=useRef({game,theme,props,appearance});
   useEffect(()=>{live.current={game,theme,props,appearance};},[game,theme,props,appearance]);
   useEffect(()=>{
+    if(!appearance.ready)return;
     const element=host.current as HTMLDivElement;if(!element)return;
     let disposed=false,ready=false,animationsReady=false,app:Application|null=null,observer:ResizeObserver|null=null;
     const keys=new Set<string>(),storyPaths=new Map<number,Point2[]>();let position:Point2={x:960,y:980},destination:Point2|null=null,path:Point2[]=[],pending:ZoneId|null=null,previousMode='story',near:ZoneId|null=null,lastAction='',elapsed=0,lampOn=true,lastDiscoveries=live.current.game.discoveries.length,discoveryAt=-10;
-    const controller=new CharacterAnimationController(manifest.clips);
+    let activeAppearance=live.current.appearance.applied,characterClips=resolveAppearanceClips(activeAppearance),controller=new CharacterAnimationController(characterClips),switchingOutfit=false,failedOutfit='';
     let stationaryStarted=0,previousClip='';
     let facing:'left'|'right'|'front'|'back'='right';
     const direction=(dx:number,dy:number):typeof facing=>Math.abs(dy)>Math.abs(dx)*.8?(dy<0?'back':'front'):(dx<0?'left':'right');
@@ -35,9 +36,9 @@ export default function IllustratedScene(props:Props){
       if(disposed){app.destroy(true,{children:true});return;}
       element.appendChild(app.canvas);app.canvas.setAttribute('aria-label','Illustrated GP WORLD studio. Use the room map for accessible object interactions.');
       app.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();if(!disposed)live.current.props.onFailure();});
-      const paths=[...new Set([...manifest.layers.flatMap(l=>[l.day,l.night]),...Object.values(manifest.clips).map(c=>c.src),...(manifest.door?[manifest.door.src]:[])])];
+      const paths=[...new Set([...manifest.layers.flatMap(l=>[l.day,l.night]),...Object.values(characterClips).map(c=>c.src),...(manifest.door?[manifest.door.src]:[])])];
       const initialNight=live.current.theme.theme==='dark';
-      const critical=[...new Set([...manifest.layers.map(l=>initialNight?l.night:l.day),manifest.clips.seated!.src,...(manifest.door?[manifest.door.src]:[])])];
+      const critical=[...new Set([...manifest.layers.map(l=>initialNight?l.night:l.day),characterClips.seated!.src,...(manifest.door?[manifest.door.src]:[])])];
       const load=async(path:string)=>{const texture=await Assets.load<Texture>(path);if(!disposed)textures.set(path,texture);};
       await Promise.all(critical.map(load));
       if(disposed){app.destroy(true,{children:true});return;}
@@ -47,8 +48,25 @@ export default function IllustratedScene(props:Props){
       for(const layer of manifest.layers){const container=new Container();container.zIndex=layer.depth;world.addChild(container);const initial=initialNight?layer.night:layer.day,day=new Sprite(getTexture(textures.has(layer.day)?layer.day:initial,layer.frame)),night=new Sprite(getTexture(textures.has(layer.night)?layer.night:initial,layer.frame));for(const sprite of [day,night]){sprite.position.set(layer.x,layer.y);sprite.width=layer.width;sprite.height=layer.height;container.addChild(sprite);}pairs.push({day,night,layer});}
       const avatar=new Sprite();world.addChild(avatar);avatar.anchor.set(.5,1);avatar.position.set(795,840);avatar.zIndex=840;
       const frameTextures=new Map<string,Texture>();
-      function prepareFrames(){for(const clip of Object.values(manifest.clips)){if(!textures.has(clip.src))continue;for(const f of clip.frames){const key=`${clip.src}/${f.x}/${f.y}`;if(!frameTextures.has(key))frameTextures.set(key,getTexture(clip.src,f));}}}
+      function prepareFrames(){for(const clip of Object.values(characterClips)){if(!textures.has(clip.src))continue;for(const f of clip.frames){const key=`${clip.src}/${f.x}/${f.y}`;if(!frameTextures.has(key))frameTextures.set(key,getTexture(clip.src,f));}}}
       prepareFrames();
+      async function changeOutfit(){
+        const requested=live.current.appearance.applied,id=outfitId(requested);
+        if(switchingOutfit||!animationsReady||id===outfitId(activeAppearance)||id===failedOutfit)return;
+        switchingOutfit=true;avatar.visible=false;app!.canvas.dataset.outfitState='loading';
+        const next=resolveAppearanceClips(requested),nextPaths=[...new Set(Object.values(next).map(c=>c.src))];
+        try{
+          await Promise.all(nextPaths.map(load));
+          if(disposed||outfitId(live.current.appearance.applied)!==id){for(const src of nextPaths){textures.delete(src);await Assets.unload(src);}if(!disposed){avatar.visible=outfitId(live.current.appearance.applied)===outfitId(activeAppearance);app!.canvas.dataset.outfitState=avatar.visible?'ready':'loading';}return;}
+          const oldPaths=[...new Set(Object.values(characterClips).map(c=>c.src))];
+          for(const texture of frameTextures.values()){texture.destroy(false);const index=owned.indexOf(texture);if(index>=0)owned.splice(index,1);}frameTextures.clear();
+          activeAppearance=requested;characterClips=next;controller=new CharacterAnimationController(characterClips);prepareFrames();previousClip='';
+          const seated=characterClips.seated!,first=seated.frames[0];avatar.texture=frameTextures.get(`${seated.src}/${first.x}/${first.y}`)!;
+          for(const src of oldPaths)if(!nextPaths.includes(src)){textures.delete(src);await Assets.unload(src);}
+          avatar.visible=true;app!.canvas.dataset.outfitState='ready';app!.canvas.dataset.outfit=id;app!.start();
+        }catch(error){failedOutfit=id;for(const src of nextPaths){textures.delete(src);await Assets.unload(src).catch(()=>{});}if(!disposed){console.error('Selected outfit unavailable',error);app!.canvas.dataset.outfitState='unavailable';live.current.props.onFailure();}}
+        finally{switchingOutfit=false;}
+      }
       const effects=new Graphics();effects.zIndex=500;world.addChild(effects);
       const contactShadow=new Graphics().ellipse(0,0,64,13).fill({color:0x241d16,alpha:.2});world.addChild(contactShadow);
       const lampGlow=new Graphics().ellipse(1283,814,45,44).fill({color:0xffd690,alpha:.14});lampGlow.zIndex=986;world.addChild(lampGlow);
@@ -76,7 +94,7 @@ export default function IllustratedScene(props:Props){
       const click=(e:MouseEvent)=>{if(e.button!==0||intro.visible)return;const {game:g,props:p}=live.current;const point=screenToWorld(e.clientX,e.clientY),rect=app!.canvas.getBoundingClientRect(),bounds=avatar.getBounds(),sx=e.clientX-rect.left,sy=e.clientY-rect.top;if(sx>=bounds.minX&&sx<=bounds.maxX&&sy>=bounds.minY&&sy<=bounds.maxY){p.onInteract('avatar');return;}if(Math.hypot(point.x-1020,point.y-900)<55){p.onAmbientInteract('cat');return;}if(Math.hypot(point.x-1284,point.y-812)<43){lampOn=!lampOn;p.onAmbientInteract('lamp');return;}const hit=manifest.zones.find(z=>Math.hypot(z.target.x-point.x,z.target.y-point.y)<z.radius);if(g.mode==='story'){if(hit)p.onInteract(hit.id);return;}if(hit&&Math.hypot(position.x-hit.point.x,position.y-hit.point.y)<hit.radius+90){p.onInteract(hit.id);return;}const target=hit?hit.point:point;if(canStand(target,manifest)){path=findSpritePath(position,target,manifest);destination=path.shift()??null;pending=hit?.id??null;}};
       app.canvas.addEventListener('pointermove',pointer);app.canvas.addEventListener('click',click);app.canvas.addEventListener('pointerleave',()=>live.current.props.onHover(null));
       let lastFrame=-1;
-      function tick(){if(!app||disposed)return;if(document.hidden||!live.current.props.visible){app.stop();return;}const {game:g,theme:t,props:p}=live.current;const delta=Math.min(app.ticker.deltaMS,60)/1000;elapsed+=delta;
+      function tick(){if(!app||disposed)return;if(document.hidden||!live.current.props.visible){app.stop();return;}void changeOutfit();const {game:g,theme:t,props:p}=live.current;const delta=Math.min(app.ticker.deltaMS,60)/1000;elapsed+=delta;
         const changed=lastFrame!==g.progress.current||lastAction!==g.mode;if(g.reduced&&!changed&&g.mode==='story'&&Math.abs(light-(t.theme==='dark'?1:0))<.01){app.stop();return;}
         lastFrame=g.progress.current;lastAction=g.mode;
         if(previousMode!==g.mode){keys.clear();destination=null;path=[];pending=null;position={x:960,y:980};facing='right';}previousMode=g.mode;
@@ -105,19 +123,20 @@ export default function IllustratedScene(props:Props){
         if(intro.visible&&manifest.door&&doorPanel){const k=entering*entering*(3-2*entering),s=app.screen.height/manifest.door.height*(1+k*.4);intro.scale.set(s);intro.position.set(app.screen.width/2-manifest.door.width*s/2,app.screen.height/2-manifest.door.height*s/2);intro.alpha=1-Math.max(0,(entering-.65)/.35);intro.tint=t.theme==='dark'?0xb6a58f:0xffffff;doorPanel.scale.x=Math.max(.025,Math.cos(k*Math.PI*.49));doorPanel.skew.y=k*.12;if(doorHandle)doorHandle.rotation=Math.sin(Math.min(1,entering/.22)*Math.PI)*.18;entranceLight.alpha=Math.sin(k*Math.PI*.8);}
         light=g.reduced?(t.theme==='dark'?1:0):light+((t.theme==='dark'?1:0)-light)*Math.min(1,delta*4);
         for(const {day,night,layer}of pairs){const reveal=g.reduced||g.mode==='roam'||layer.id==='architecture'?1:Math.max(0,Math.min(1,(g.progress.current-.012)/.065));day.alpha=reveal;night.alpha=light*reveal;const shift=g.reduced?0:(camera.x-960)*layer.parallax;const sway=g.reduced?0:layer.ambient==='plant'?Math.sin(elapsed*.55)*2.8:0;for(const s of [day,night]){s.x=layer.x+shift+sway;s.y=layer.y+(1-reveal)*35+(layer.ambient==='cat'&&!g.reduced?Math.sin(elapsed*1.4)*1.4:0);if(layer.day===layer.night)s.tint=t.theme==='dark'?0xd5c3ac:0xffffff;}}
-        const pose=storyPose(animationsReady?g.progress.current:0,manifest,storyPaths),greeting=animationsReady&&!g.reduced&&pose.action==='seated'&&(g.chapter===1||g.chapter===9)&&elapsed%4<1.2;
+        const pose=storyPose(animationsReady?g.progress.current:0,manifest,storyPaths),greeting=animationsReady&&!characterClips.coding&&!g.reduced&&pose.action==='seated'&&(g.chapter===1||g.chapter===9)&&elapsed%4<1.2;
         let action:AnimationName=!animationsReady?'seated':g.mode==='roam'?(walking?'walk':'idle'):g.reduced?'seated':greeting?'seated-wave':pose.action;
         let spriteDirection=facing;
         if(g.mode==='story'&&pose.moving){const next=storyPose(Math.min(1,g.progress.current+.0001),manifest,storyPaths);spriteDirection=direction(next.point.x-pose.point.x,next.point.y-pose.point.y);}
         if(action==='walk'&&(spriteDirection==='front'||spriteDirection==='back'))action=spriteDirection==='front'?'walk-front':'walk-back';
         if(action==='idle'&&g.mode==='roam'&&(spriteDirection==='front'||spriteDirection==='back'))action=spriteDirection==='front'?'idle-front':'idle-back';
         const gesture=g.gesture.current,gestureName=({book:'read',celebrate:g.mode==='story'&&pose.action==='seated'?'seated-wave':'wave',electronics:'electronics'} as Record<string,AnimationName>)[gesture.name]??gesture.name as AnimationName;
-        const triggered=animationsReady&&!g.reduced&&!walking&&!pose.moving&&performance.now()-gesture.time<2400&&Boolean(manifest.clips[gestureName]);
+        const triggered=animationsReady&&!g.reduced&&!walking&&!pose.moving&&performance.now()-gesture.time<2400&&Boolean(characterClips[gestureName]);
         if(triggered)action=gestureName;
+        if(action==='seated'&&!g.reduced&&!triggered&&characterClips.coding)action='coding';
         if(action!==previousClip){previousClip=action;stationaryStarted=elapsed;}controller.set(action,elapsed*1000);
-        const blink=animationsReady&&manifest.clips.blink&&!g.reduced&&action==='seated'&&elapsed%5.8>5.63;
-        const activeClip=resolveAppearance(live.current.appearance.applied,action);
-        const sampled=blink?{clip:manifest.clips.blink!,frame:manifest.clips.blink!.frames[0]}:g.mode==='story'&&!triggered&&!g.reduced&&activeClip?{clip:activeClip,frame:frameAt(activeClip,pose.moving||action==='stand'||action==='sit'?pose.frameTime:(elapsed-stationaryStarted)*1000)}:controller.sample(elapsed*1000);
+        const blink=animationsReady&&characterClips.blink&&!g.reduced&&action==='seated'&&elapsed%5.8>5.63;
+        const activeClip=characterClips[action];
+        const sampled=blink?{clip:characterClips.blink!,frame:characterClips.blink!.frames[0]}:g.mode==='story'&&!triggered&&!g.reduced&&activeClip?{clip:activeClip,frame:frameAt(activeClip,pose.moving||action==='stand'||action==='sit'?pose.frameTime:(elapsed-stationaryStarted)*1000)}:controller.sample(elapsed*1000);
         if(sampled){const {clip,frame}=sampled;avatar.texture=frameTextures.get(`${clip.src}/${frame.x}/${frame.y}`)!;const anchor=frame.anchor??clip.anchor;avatar.anchor.set(anchor.x,anchor.y);const height=frame.worldHeight??(g.mode==='roam'?600:g.reduced?475:triggered&&action!=='seated-wave'?600:pose.height);avatar.height=height*characterWorldScale;avatar.scale.x=Math.abs(avatar.scale.y)*(spriteDirection==='left'&&(action==='walk'||action==='idle')?-1:1);avatar.x=g.mode==='roam'?position.x:g.reduced?795:pose.point.x;avatar.y=(g.mode==='roam'?position.y:g.reduced?840:pose.point.y)+(g.reduced?0:Math.sin(elapsed*1.7)*1.2);avatar.zIndex=g.mode==='roam'?position.y:g.reduced?840:pose.point.y;avatar.tint=t.theme==='dark'?0xc8b8aa:0xffffff;}
         pathGuide.clear();if(g.mode==="roam"&&destination){pathGuide.moveTo(position.x,position.y);for(const point of [destination,...path])pathGuide.lineTo(point.x,point.y);pathGuide.stroke({color:0xf1ddaa,width:2,alpha:.45});pathGuide.circle(destination.x,destination.y,5).stroke({color:0xffe9b8,width:1.5,alpha:.7});}
         contactShadow.position.set(avatar.x,avatar.y-4);contactShadow.zIndex=avatar.zIndex-1;contactShadow.scale.set(action==='seated'||action==='seated-wave'?1:.58,1);contactShadow.visible=action!=='type';
@@ -143,14 +162,14 @@ export default function IllustratedScene(props:Props){
       void Promise.all(paths.filter(path=>!textures.has(path)).map(load)).then(()=>{
         if(disposed||!app)return;
         for(const {day,night,layer}of pairs){day.texture=getTexture(layer.day,layer.frame);night.texture=getTexture(layer.night,layer.frame);day.width=night.width=layer.width;day.height=night.height=layer.height;}
-        prepareFrames();animationsReady=true;lastFrame=-1;app.start();live.current.props.onReady();
+        prepareFrames();animationsReady=true;app.canvas.dataset.outfit=outfitId(activeAppearance);app.canvas.dataset.outfitState='ready';lastFrame=-1;app.start();live.current.props.onReady();
       }).catch(error=>{if(!disposed){console.error('Additional studio artwork unavailable',error);live.current.props.onFailure();}});
       return ()=>{document.removeEventListener('visibilitychange',wake);window.removeEventListener('gp-scroll',wake);window.removeEventListener('gp-world-state',wake);};
     }
     let cleanup:(()=>void)|undefined;
     initialise().then(c=>{cleanup=c;if(disposed)c?.();}).catch(error=>{if(!disposed){console.error('Illustrated studio unavailable',error);if(app?.renderer){app.destroy({removeView:true,releaseGlobalResources:true},{children:true,context:true});app=null;}live.current.props.onFailure();}});
-    return()=>{disposed=true;keys.clear();window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);observer?.disconnect();cleanup?.();if(app&&ready)app.destroy({removeView:true,releaseGlobalResources:true},{children:true,context:true});for(const texture of owned)texture.destroy(false);};
-  },[]);
-  useEffect(()=>{window.dispatchEvent(new Event('gp-world-state'));},[game.reduced,game.quality,game.mode,game.guide,theme.theme,props.visible,props.hovered]);
+    return()=>{disposed=true;keys.clear();window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);observer?.disconnect();cleanup?.();if(app&&ready)app.destroy({removeView:true,releaseGlobalResources:true},{children:true,context:true});for(const texture of owned)texture.destroy(false);if(outfitId(activeAppearance)!=='original')for(const src of new Set(Object.values(characterClips).map(c=>c.src)))void Assets.unload(src).catch(()=>{});};
+  },[appearance.ready]);
+  useEffect(()=>{window.dispatchEvent(new Event('gp-world-state'));},[game.reduced,game.quality,game.mode,game.guide,theme.theme,props.visible,props.hovered,appearance.applied]);
   return <div className="illustrated-canvas" ref={host}/>;
 }

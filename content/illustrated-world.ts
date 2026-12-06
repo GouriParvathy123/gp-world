@@ -3,7 +3,7 @@ import type {ZoneId} from './world';
 /** Artwork coordinates are independent of screen size and résumé content. */
 export type Point2 = {x:number;y:number};
 export type Frame = {x:number;y:number;w:number;h:number;ms:number;worldHeight?:number;anchor?:Point2};
-export type AnimationName = 'seated'|'blink'|'wave'|'idle'|'idle-front'|'idle-back'|'walk'|'walk-front'|'walk-back'|'read'|'type'|'paint'|'camera'|'electronics'|'stand'|'sit'|'headphones'|'seated-wave';
+export type AnimationName = 'seated'|'blink'|'wave'|'idle'|'idle-front'|'idle-back'|'walk'|'walk-front'|'walk-back'|'read'|'type'|'paint'|'camera'|'electronics'|'stand'|'sit'|'headphones'|'seated-wave'|'coding';
 export type Clip = {src:string;frames:Frame[];loop:boolean;anchor:Point2};
 export type IllustrationLayer = {
   id:string;day:string;night:string;depth:number;parallax:number;

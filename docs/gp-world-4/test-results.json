@@ -3,7 +3,14 @@
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Users\\prgou\\Portfolio\\node_modules\\@playwright\\test\\cli.js",
-      "test"
+      "test",
+      "tests/outfit-packs.spec.ts",
+      "tests/appearance.spec.ts",
+      "tests/illustrated-engine.spec.ts",
+      "tests/mask-editor.spec.ts",
+      "tests/world-v4.spec.ts",
+      "--grep",
+      "outfit|appearance|wardrobe|cinematic|sprite collision|real frame|installed sprite|private API|brush|chapter jumps"
     ],
     "configFile": "C:\\Users\\prgou\\Portfolio\\playwright.config.ts",
     "rootDir": "C:/Users/prgou/Portfolio/tests",
@@ -55,7 +62,7 @@
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 60000,
         "use": {
-          "baseURL": "http://127.0.0.1:3001",
+          "baseURL": "http://127.0.0.1:3000",
           "channel": "chrome",
           "headless": true,
           "viewport": {
@@ -104,13 +111,13 @@
   },
   "suites": [
     {
-      "title": "desktop-engine.spec.ts",
-      "file": "desktop-engine.spec.ts",
+      "title": "appearance.spec.ts",
+      "file": "appearance.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "window records preserve state, restore one instance, snap and recover inside smaller screens",
+          "title": "appearance recovery protects identity and rejects incomplete looks",
           "ok": true,
           "tags": [],
           "tests": [
@@ -125,12 +132,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 50,
+                  "duration": 95,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.315Z",
+                  "startTime": "2026-12-06T04:56:00.847Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -138,89 +145,13 @@
               "status": "expected"
             }
           ],
-          "id": "84347fc9079e787c2374-237733631c7fb6611fc5",
-          "file": "desktop-engine.spec.ts",
-          "line": 5,
-          "column": 1
-        },
-        {
-          "title": "versioned preferences recover corrupted fields without losing core applications",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 22,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.474Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "84347fc9079e787c2374-3fa226e49a5e283049a9",
-          "file": "desktop-engine.spec.ts",
-          "line": 6,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "engine.spec.ts",
-      "file": "engine.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "MQTT wildcard matching follows topic levels, including zero-level # matches",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 15,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.556Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "80e453acc87b615b08fa-b59c034b636276f73416",
-          "file": "engine.spec.ts",
+          "id": "800c8f995c061dbbf429-3df31e65291cd55106a8",
+          "file": "appearance.spec.ts",
           "line": 3,
           "column": 1
         },
         {
-          "title": "collision and pathfinding keep movement inside walkable space",
+          "title": "wardrobe previews actual frames and saves, restores and deletes compatible presets",
           "ok": true,
           "tags": [],
           "tests": [
@@ -235,12 +166,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14,
+                  "duration": 8063,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.608Z",
+                  "startTime": "2026-12-06T04:56:01.155Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -248,355 +179,9 @@
               "status": "expected"
             }
           ],
-          "id": "80e453acc87b615b08fa-67f9313f2c557603b51d",
-          "file": "engine.spec.ts",
-          "line": 11,
-          "column": 1
-        },
-        {
-          "title": "the timeline is reversible and waveform families differ meaningfully",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 18,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.668Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "80e453acc87b615b08fa-8dc56df55f175a65f5f0",
-          "file": "engine.spec.ts",
-          "line": 16,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "gourios-v4.spec.ts",
-      "file": "gourios-v4.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "all thirteen core applications open and close; Start search finds keywords and keyboard launches",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 10889,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:03.754Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-51a3daab51955cc85b3f",
-          "file": "gourios-v4.spec.ts",
+          "id": "800c8f995c061dbbf429-d6a6df1e0f10537f0fd4",
+          "file": "appearance.spec.ts",
           "line": 4,
-          "column": 1
-        },
-        {
-          "title": "multiple windows support focus, drag, resize, snap, minimise and bounds recovery",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4963,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:16.632Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-1ca0b7fa35fb19c0de11",
-          "file": "gourios-v4.spec.ts",
-          "line": 5,
-          "column": 1
-        },
-        {
-          "title": "whitelisted terminal has history, autocomplete, errors and contextual app commands",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3396,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:21.637Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-618a7cad5e44519c90fc",
-          "file": "gourios-v4.spec.ts",
-          "line": 6,
-          "column": 1
-        },
-        {
-          "title": "project filters, exact dossiers, architecture and related skills work",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "timedOut",
-                  "duration": 61835,
-                  "error": {
-                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
-                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                    },
-                    {
-                      "location": {
-                        "file": "C:\\Users\\prgou\\Portfolio\\tests\\gourios-v4.spec.ts",
-                        "column": 388,
-                        "line": 7
-                      },
-                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Projects application' }).getByLabel('Category', { exact: true })\u001b[22m\n\n\n   5 | test('multiple windows support focus, drag, resize, snap, minimise and bounds recovery',async({page})=>{await page.getByRole('button',{name:'Projects.app',exact:true}).click();const projects=page.getByRole('region',{name:'Projects application'});await page.getByRole('button',{name:'Terminal.app',exact:true}).click();const terminal=page.getByRole('region',{name:'Terminal application'});await expect(projects).toBeVisible();const grip=terminal.getByRole('button',{name:'Move Terminal.app window'}),before=await terminal.boundingBox();await grip.focus();await grip.press('ArrowRight');expect((await terminal.boundingBox())!.x).toBeGreaterThan(before!.x);const resize=terminal.getByRole('button',{name:'Resize Terminal window'});await resize.focus();await resize.press('ArrowLeft');expect((await terminal.boundingBox())!.width).toBeLessThan(before!.width);const box=await grip.boundingBox();await page.mouse.move(box!.x+80,box!.y+20);await page.mouse.down();await page.mouse.move(4,240,{steps:5});await page.mouse.up();await expect(terminal).toHaveAttribute('data-window-mode','left');await grip.focus();await page.keyboard.press('Alt+Shift+ArrowRight');await expect(terminal).toHaveAttribute('data-window-mode','right');await terminal.getByRole('button',{name:'Restore Terminal'}).click();await terminal.getByRole('button',{name:'Maximise Terminal'}).click();await expect(terminal).toHaveAttribute('data-window-mode','maximised');await terminal.getByRole('button',{name:'Restore Terminal'}).click();await terminal.getByRole('button',{name:'Minimise Terminal'}).click();await expect(terminal).toBeHidden();await page.getByRole('button',{name:'Switch to Terminal',exact:true}).click();await expect(terminal).toBeVisible();for(const [width,height]of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});await expect.poll(async()=>{const a=await terminal.boundingBox(),b=await page.locator('.os-desktop').boundingBox();return !!(a&&b&&a.x>=b.x-1&&a.y>=b.y-1&&a.x+a.width<=b.x+b.width+1&&a.y+a.height<=b.y+b.height+1);}).toBe(true);}});\n   6 | test('whitelisted terminal has history, autocomplete, errors and contextual app commands',async({page})=>{await page.getByRole('button',{name:'Terminal.app',exact:true}).click();const app=page.getByRole('region',{name:'Terminal application'}),input=app.getByRole('textbox',{name:'Terminal command'});for(const cmd of ['whoami','career','ls','brew matcha','alert(1)']){await input.fill(cmd);await input.press('Enter');}await expect(app).toContainText('Gouri Parvathy P. R.');await expect(app).toContainText('Unknown command');await input.press('ArrowUp');await expect(input).toHaveValue('alert(1)');await input.press('ArrowDown');await expect(input).toHaveValue('');await input.fill('whoa');await input.press('Tab');await expect(input).toHaveValue('whoami');await input.fill('open projects smart-crop-selection');await input.press('Enter');await expect(page.getByRole('region',{name:'Projects application'}).locator('.dossier-heading')).toContainText('Smart Crop');await page.getByRole('button',{name:'Switch to Terminal'}).click();await input.fill('wallpaper universe');await input.press('Enter');await expect(page.locator('.os-desktop>.desktop-wallpaper')).toHaveAttribute('data-wallpaper','universe');});\n>  7 | test('project filters, exact dossiers, architecture and related skills work',async({page})=>{await page.getByRole('button',{name:'Projects.app',exact:true}).click();const app=page.getByRole('region',{name:'Projects application'});await app.getByLabel('Search projects').fill('ESP32');await expect(app.locator('aside>button')).toHaveCount(1);await app.getByLabel('Category',{exact:true}).selectOption('crop');await expect(app.locator('aside>button')).toHaveCount(1);await app.locator('aside>button').click();await expect(app.locator('.dossier-heading')).toContainText('Smart Crop');await app.getByRole('button',{name:/Expand the system overview/}).click();await expect(page.getByRole('dialog',{name:'Expanded project system overview'})).toBeVisible();await page.keyboard.press('Escape');await app.getByRole('button',{name:/Explore relevant skills/}).click();await expect(page.getByRole('region',{name:'Skills application'})).toBeVisible();});\n     |                                                                                                                                                                                                                                                                                                                                                                                                    ^\n   8 | test('four wallpapers, static mode, widgets, notes, icon ordering and preferences persist',async({page})=>{await page.getByRole('button',{name:'Settings.app',exact:true}).click();const app=page.getByRole('region',{name:'Settings application'});for(const [id,name]of [['morning','Matcha Morning'],['rain','Rainy Mocha'],['midnight','Midnight Studio'],['universe','Connected Universe']]){await app.locator('.wallpaper-choices').getByRole('button',{name:new RegExp(name)}).click();await app.getByRole('button',{name:'Apply wallpaper',exact:true}).click();await expect(page.locator('.os-desktop>.desktop-wallpaper')).toHaveAttribute('data-wallpaper',id);}await app.getByLabel('Animate wallpaper atmosphere').uncheck();await app.getByLabel('Accent colour').selectOption('caramel');await app.getByLabel('Sticky note',{exact:true}).check();await app.getByLabel('Interface text').selectOption('large');await app.getByRole('button',{name:'Close Settings',exact:true}).click();const note=page.getByRole('textbox',{name:'Desktop sticky note'});await note.fill('A real locally saved thought.');const icon=page.getByRole('button',{name:'Projects.app',exact:true});await icon.focus();await icon.press('Alt+ArrowLeft');const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('gp-desktop-v4')!));expect(saved.iconOrder[1]).toBe('Projects');await page.reload();await expect(page.locator('.os-desktop>.desktop-wallpaper')).toHaveAttribute('data-wallpaper','universe');await expect(note).toHaveValue('A real locally saved thought.');await expect(page.locator('html')).toHaveAttribute('data-interface-scale','large');expect(await page.locator('.os-desktop>.desktop-wallpaper').getAttribute('class')).not.toContain('is-animated');});\n   9 | test('inactive simulations pause, preserve state across app minimise and experiment changes',async({page})=>{await page.getByRole('button',{name:'Playground.app',exact:true}).click();const app=page.locator('section[aria-label=\"Playground application\"]');await app.getByRole('button',{name:/Virtual Device Lab/}).click();await app.getByRole('button',{name:'Start device'}).click();const output=app.getByLabel('Generated device message');await expect.poll(async()=>JSON.parse((await output.textContent())!).sequence).toBeGreaterThan(0);await app.getByRole('button',{name:'Minimise Playground'}).click();const n=JSON.parse((await output.textContent())!).sequence;await page.waitForTimeout(1100);expect(JSON.parse((await output.textContent())!).sequence).toBe(n);await page.getByRole('button',{name:'Switch to Playground'}).click();await expect.poll(async()=>JSON.parse((await output.textContent())!).sequence).toBeGreaterThan(n);await app.getByRole('button',{name:/BLE Explorer/}).click();const m=JSON.parse((await output.textContent())!).sequence;await page.waitForTimeout(900);expect(JSON.parse((await output.textContent())!).sequence).toBe(m);await app.getByRole('button',{name:/Virtual Device Lab/}).click();await expect(output).toContainText('sequence');});\n  10 | test('audio requires gesture, plays three original tracks, reports time and shares mute state',async({page})=>{await page.getByRole('button',{name:'Music.app',exact:true}).click();const app=page.getByRole('region',{name:'Music application'});await expect(app.getByRole('button',{name:'Play ambience'})).toBeVisible();await app.getByRole('button',{name:'Play ambience'}).click();await expect(app.getByRole('button',{name:'Pause ambience'})).toBeVisible();await expect.poll(async()=>await app.locator('.music-playback>span').first().textContent()).not.toBe('00:00 / 00:09');await app.getByRole('button',{name:'Next track'}).click();await expect(app.getByLabel('Choose a soundscape')).toHaveValue('midnight');await app.getByRole('button',{name:'Next track'}).click();await expect(app.getByLabel('Choose a soundscape')).toHaveValue('rain');await app.getByRole('slider',{name:'Master volume'}).fill('0.1');await app.getByRole('button',{name:'Mute all audio'}).click();await expect(app.getByRole('button',{name:'Play ambience'})).toBeVisible();await page.reload();await page.getByRole('button',{name:'Music.app',exact:true}).click();await expect(app.getByRole('button',{name:'Play ambience'})).toBeVisible();await expect(app.getByLabel('Choose a soundscape')).toHaveValue('rain');});\n    at C:\\Users\\prgou\\Portfolio\\tests\\gourios-v4.spec.ts:7:388"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:38:25.074Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\gourios-v4-project-filters-9f9c3-ure-and-related-skills-work\\test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\gourios-v4-project-filters-9f9c3-ure-and-related-skills-work\\error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\gourios-v4-project-filters-9f9c3-ure-and-related-skills-work\\trace.zip"
-                    }
-                  ]
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-01f0e7212977538ade63",
-          "file": "gourios-v4.spec.ts",
-          "line": 7,
-          "column": 1
-        },
-        {
-          "title": "four wallpapers, static mode, widgets, notes, icon ordering and preferences persist",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7996,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:39:30.585Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-f7c58ca69639297eef7b",
-          "file": "gourios-v4.spec.ts",
-          "line": 8,
-          "column": 1
-        },
-        {
-          "title": "inactive simulations pause, preserve state across app minimise and experiment changes",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 6676,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:39:39.913Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-45067c449f61dc214108",
-          "file": "gourios-v4.spec.ts",
-          "line": 9,
-          "column": 1
-        },
-        {
-          "title": "audio requires gesture, plays three original tracks, reports time and shares mute state",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 5175,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:39:46.629Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-1d9ccf169c75848a8a64",
-          "file": "gourios-v4.spec.ts",
-          "line": 10,
-          "column": 1
-        },
-        {
-          "title": "phone contact clipboard, public PDF and app switching are usable",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3652,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:39:51.837Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "75b161eb20cf653972e2-83f9a1f7fa92cdd304d1",
-          "file": "gourios-v4.spec.ts",
-          "line": 11,
           "column": 1
         }
       ]
@@ -620,15 +205,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 24,
+                  "duration": 12,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:39:55.901Z",
+                  "startTime": "2026-12-06T04:56:12.080Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -654,15 +239,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 576,
+                  "duration": 435,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:39:55.982Z",
+                  "startTime": "2026-12-06T04:56:12.127Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -688,15 +273,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 18,
+                  "duration": 16,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:39:56.589Z",
+                  "startTime": "2026-12-06T04:56:12.611Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -722,15 +307,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4523,
+                  "duration": 4575,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:39:56.665Z",
+                  "startTime": "2026-12-06T04:56:12.724Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -746,13 +331,13 @@
       ]
     },
     {
-      "title": "playground-v2.spec.ts",
-      "file": "playground-v2.spec.ts",
+      "title": "mask-editor.spec.ts",
+      "file": "mask-editor.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "BLE scans, connects, reads and writes GATT state, then resets",
+          "title": "private API exposes only registered native frames and rejects unsafe saves",
           "ok": true,
           "tags": [],
           "tests": [
@@ -764,15 +349,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5879,
+                  "duration": 1540,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:40:01.240Z",
+                  "startTime": "2026-12-06T04:56:17.376Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -780,13 +365,13 @@
               "status": "expected"
             }
           ],
-          "id": "9d4df7d348a561eb1f14-d544466a8804bd69fd4e",
-          "file": "playground-v2.spec.ts",
+          "id": "813f09bcd500df4d06bb-3f83192e8cd158db9992",
+          "file": "mask-editor.spec.ts",
           "line": 3,
           "column": 1
         },
         {
-          "title": "MQTT matches topic filters, validates input, delivers and drops queued messages",
+          "title": "brush, eraser, history, seeds, preview, copy, pan and native-size save",
           "ok": true,
           "tags": [],
           "tests": [
@@ -798,15 +383,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7237,
+                  "duration": 5786,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:40:07.168Z",
+                  "startTime": "2026-12-06T04:56:18.936Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -814,13 +399,55 @@
               "status": "expected"
             }
           ],
-          "id": "9d4df7d348a561eb1f14-0538c7e30c46a2789559",
-          "file": "playground-v2.spec.ts",
-          "line": 6,
+          "id": "813f09bcd500df4d06bb-e341c34a01c2bd033774",
+          "file": "mask-editor.spec.ts",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "outfit-packs.spec.ts",
+      "file": "outfit-packs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "incomplete packs never become wearable; original appearance and paths stay exact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T04:56:24.776Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca304c5b2d83d28310cb-e275d694840961b61a9f",
+          "file": "outfit-packs.spec.ts",
+          "line": 11,
           "column": 1
         },
         {
-          "title": "signal waveform, frequency, phase, noise, pause and reset change real geometry",
+          "title": "release gate requires every sheet, cell and review including the coding loop",
           "ok": true,
           "tags": [],
           "tests": [
@@ -832,15 +459,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4344,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:40:14.456Z",
+                  "startTime": "2026-12-06T04:56:24.849Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -848,81 +475,13 @@
               "status": "expected"
             }
           ],
-          "id": "9d4df7d348a561eb1f14-faafb6e92b8e4529c537",
-          "file": "playground-v2.spec.ts",
-          "line": 10,
-          "column": 1
-        },
-        {
-          "title": "virtual device telemetry pauses on interruption and resumes after recovery",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4737,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:40:18.870Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9d4df7d348a561eb1f14-40f7aed9bad3a0ac52ca",
-          "file": "playground-v2.spec.ts",
-          "line": 13,
-          "column": 1
-        },
-        {
-          "title": "circuit rejects invalid and shorted paths, rewards only a complete circuit",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3592,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:40:23.670Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9d4df7d348a561eb1f14-c0c3d6677d8a9ae0ca6a",
-          "file": "playground-v2.spec.ts",
+          "id": "ca304c5b2d83d28310cb-24332717c7a34d14fa32",
+          "file": "outfit-packs.spec.ts",
           "line": 16,
           "column": 1
         },
         {
-          "title": "educational retrieval ranks selected source text without external AI",
+          "title": "all actions resolve inside one pack with original timing, cell registration and reversed sitting",
           "ok": true,
           "tags": [],
           "tests": [
@@ -934,15 +493,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3319,
+                  "duration": 68,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:40:27.300Z",
+                  "startTime": "2026-12-06T04:56:24.935Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -950,9 +509,43 @@
               "status": "expected"
             }
           ],
-          "id": "9d4df7d348a561eb1f14-67b64fc5c7c5b31b2617",
-          "file": "playground-v2.spec.ts",
-          "line": 19,
+          "id": "ca304c5b2d83d28310cb-2d2b6604b931958cf0c5",
+          "file": "outfit-packs.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "every released outfit file matches its reviewed bytes, dimensions and transparency",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3457,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T04:56:25.036Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca304c5b2d83d28310cb-92365cbe8622ddb2c8d9",
+          "file": "outfit-packs.spec.ts",
+          "line": 30,
           "column": 1
         }
       ]
@@ -964,267 +557,7 @@
       "line": 0,
       "specs": [
         {
-          "title": "two navigation choices, ten chapters, reversible walking and full-body framing across seven viewports",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 240000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 2929828,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m0.2222222222222222\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\nExpected precision:    2\nExpected difference: < \u001b[32m0.005\u001b[39m\nReceived difference:   \u001b[31m0.2222222222222222\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m0.2222222222222222\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\nExpected precision:    2\nExpected difference: < \u001b[32m0.005\u001b[39m\nReceived difference:   \u001b[31m0.2222222222222222\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at move (C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:3:526)\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:4:787",
-                    "location": {
-                      "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                      "column": 526,
-                      "line": 3
-                    },
-                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m {test\u001b[33m,\u001b[39mexpect\u001b[33m,\u001b[39mtype \u001b[33mPage\u001b[39m} \u001b[36mfrom\u001b[39m \u001b[32m'@playwright/test'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mimport\u001b[39m {studioManifest} \u001b[36mfrom\u001b[39m \u001b[32m'../content/illustrated-world'\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m move(page\u001b[33m:\u001b[39m\u001b[33mPage\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m:\u001b[39mnumber){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(v\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'.world-experience'\u001b[39m) \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m\u001b[33m,\u001b[39ms\u001b[33m=\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'.world-stage'\u001b[39m) \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m\u001b[33m,\u001b[39mh\u001b[33m=\u001b[39mparseFloat(getComputedStyle(document\u001b[33m.\u001b[39mdocumentElement)\u001b[33m.\u001b[39mgetPropertyValue(\u001b[32m'--header-height'\u001b[39m))\u001b[33m;\u001b[39mscrollTo({top\u001b[33m:\u001b[39mr\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mtop\u001b[33m+\u001b[39mscrollY\u001b[33m-\u001b[39mh\u001b[33m+\u001b[39mv\u001b[33m*\u001b[39m(r\u001b[33m.\u001b[39moffsetHeight\u001b[33m-\u001b[39ms\u001b[33m.\u001b[39moffsetHeight)\u001b[33m,\u001b[39mbehavior\u001b[33m:\u001b[39m\u001b[32m'instant'\u001b[39m})\u001b[33m;\u001b[39m}\u001b[33m,\u001b[39mp)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas[data-renderer=illustrated-2d]'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(p\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m}\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m test(\u001b[32m'two navigation choices, ten chapters, reversible walking and full-body framing across seven viewports'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{test\u001b[33m.\u001b[39msetTimeout(\u001b[35m240000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39memulateMedia({reducedMotion\u001b[33m:\u001b[39m\u001b[32m'no-preference'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m canvas\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas[data-renderer=illustrated-2d]'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m nav\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'navigation'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Primary navigation'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(nav\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(nav\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.story-chapter'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [width\u001b[33m,\u001b[39mheight]\u001b[36mof\u001b[39m [[\u001b[35m1920\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1080\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m1440\u001b[39m\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m1366\u001b[39m\u001b[33m,\u001b[39m\u001b[35m768\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m1280\u001b[39m\u001b[33m,\u001b[39m\u001b[35m800\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m1024\u001b[39m\u001b[33m,\u001b[39m\u001b[35m768\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m768\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1024\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m390\u001b[39m\u001b[33m,\u001b[39m\u001b[35m844\u001b[39m]]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m,\u001b[39mheight})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m [\u001b[35m2\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2.72\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m7\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m8\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m]){\u001b[36mawait\u001b[39m move(page\u001b[33m,\u001b[39mp)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m120\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse((\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-character-bounds'\u001b[39m))\u001b[33m!\u001b[39m)\u001b[33m,\u001b[39mscene\u001b[33m=\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse((\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-scene-size'\u001b[39m))\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mleft\u001b[33m,\u001b[39m\u001b[32m`${width} / ${p} left`\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[33m-\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mtop)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[33m-\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mright)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(scene\u001b[33m.\u001b[39mwidth\u001b[33m+\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39mexpect(b\u001b[33m.\u001b[39mbottom)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(scene\u001b[33m.\u001b[39mheight\u001b[33m+\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m<=\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m move(page\u001b[33m,\u001b[39m\u001b[35m2.72\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-character-action'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/^walk/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-character-x'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m move(page\u001b[33m,\u001b[39m\u001b[35m8\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m move(page\u001b[33m,\u001b[39m\u001b[35m2.72\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-character-x'\u001b[39m))\u001b[33m.\u001b[39mtoBe(x)\u001b[33m;\u001b[39m}})\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'chapter jumps, resizing, OS return and Free Roam preserve the actual story position'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m:\u001b[39m\u001b[35m390\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m844\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m canvas\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas[data-renderer=illustrated-2d]'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m chapter \u001b[36mof\u001b[39m [\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.chapter-dots button'\u001b[39m)\u001b[33m.\u001b[39mnth(chapter)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(chapter\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [width\u001b[33m,\u001b[39mheight]\u001b[36mof\u001b[39m [[\u001b[35m1440\u001b[39m\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m768\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1024\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m390\u001b[39m\u001b[33m,\u001b[39m\u001b[35m844\u001b[39m]]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m,\u001b[39mheight})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m2\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#chapter-2'\u001b[39m)\u001b[33m.\u001b[39mevaluate(el\u001b[33m=>\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mtop\u001b[33m-\u001b[39mparseFloat(getComputedStyle(document\u001b[33m.\u001b[39mdocumentElement)\u001b[33m.\u001b[39mgetPropertyValue(\u001b[32m'--header-height'\u001b[39m)))))\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mconst\u001b[39m y\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mscrollY)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m nav\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.primary-os-link'\u001b[39m)\u001b[33m.\u001b[39mboundingBox()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(nav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mx\u001b[33m+\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mwidth\u001b[33m/\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my\u001b[33m+\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mheight\u001b[33m/\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'GouriOS virtual computer'\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Close GouriOS'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mscrollY)\u001b[33m-\u001b[39my))\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Free Roam'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-character-action'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'idle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mdown(\u001b[32m'a'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mup(\u001b[32m'a'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m2\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m test(\u001b[32m'eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{test\u001b[33m.\u001b[39msetTimeout(\u001b[35m120000\u001b[39m)\u001b[33m;\u001b[39mexpect(studioManifest\u001b[33m.\u001b[39mclips)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoHaveProperty(\u001b[32m'dance'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m name \u001b[36mof\u001b[39m [\u001b[32m'Meet Gouri'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'GouriOS'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Engineering workbench'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Knowledge library'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Achievement shelf'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Creative corner'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Through the lens'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Find your rhythm'\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Room map'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.room-map'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(name)})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'GouriOS virtual computer'\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(name\u001b[33m===\u001b[39m\u001b[32m'Find your rhythm'\u001b[39m){\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Gallery application'\u001b[39m}))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Bharatanatyam'\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Close GouriOS'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.discovery-summary'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'8/8'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Open inventory, 8 of 8/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m inv\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Your exploration inventory'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mlocator(\u001b[32m'.collected'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset exploration progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Keep my progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'progressbar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'value'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'8'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset exploration progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset discoveries'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'progressbar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'value'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'0'\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/assets/character/dance.webp'\u001b[39m))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                        "column": 526,
-                        "line": 3
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m0.2222222222222222\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\nExpected precision:    2\nExpected difference: < \u001b[32m0.005\u001b[39m\nReceived difference:   \u001b[31m0.2222222222222222\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  1 | import {test,expect,type Page} from '@playwright/test';\n  2 | import {studioManifest} from '../content/illustrated-world';\n> 3 | async function move(page:Page,p:number){await page.evaluate(v=>{const r=document.querySelector('.world-experience') as HTMLElement,s=document.querySelector('.world-stage') as HTMLElement,h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));scrollTo({top:r.getBoundingClientRect().top+scrollY-h+v*(r.offsetHeight-s.offsetHeight),behavior:'instant'});},p);await expect.poll(async()=>Number(await page.locator('canvas[data-renderer=illustrated-2d]').getAttribute('data-story-progress'))).toBeCloseTo(p,2);}\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  4 | test('two navigation choices, ten chapters, reversible walking and full-body framing across seven viewports',async({page})=>{test.setTimeout(240000);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();const nav=page.getByRole('navigation',{name:'Primary navigation'});await expect(nav.getByRole('link')).toHaveCount(1);await expect(nav.getByRole('button')).toHaveCount(1);await expect(page.locator('.story-chapter')).toHaveCount(10);for(const [width,height]of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});await page.waitForTimeout(200);for(const p of [2/9,2.72/9,4/9,7/9,8/9,1/9]){await move(page,p);await page.waitForTimeout(120);const b=JSON.parse((await canvas.getAttribute('data-character-bounds'))!),scene=JSON.parse((await canvas.getAttribute('data-scene-size'))!);expect(b.left,`${width} / ${p} left`).toBeGreaterThanOrEqual(-2);expect(b.top).toBeGreaterThanOrEqual(-2);expect(b.right).toBeLessThanOrEqual(scene.width+2);expect(b.bottom).toBeLessThanOrEqual(scene.height+2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}await move(page,2.72/9);await expect(canvas).toHaveAttribute('data-character-action',/^walk/);const x=await canvas.getAttribute('data-character-x');await move(page,8/9);await move(page,2.72/9);expect(await canvas.getAttribute('data-character-x')).toBe(x);}});\n  5 | test('chapter jumps, resizing, OS return and Free Roam preserve the actual story position',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();for(const chapter of [9,6,3,2]){await page.locator('.chapter-dots button').nth(chapter).click();await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(chapter/9,2);}for(const [width,height]of [[1440,900],[768,1024],[390,844]]){await page.setViewportSize({width,height});await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);await expect.poll(()=>page.locator('#chapter-2').evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))))).toBeLessThan(2);}const y=await page.evaluate(()=>scrollY);const nav=await page.locator('.primary-os-link').boundingBox();await page.mouse.click(nav!.x+nav!.width/2,nav!.y+nav!.height/2);await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);await page.getByRole('button',{name:'Free Roam',exact:true}).click();await expect(canvas).toHaveAttribute('data-character-action','idle');await page.keyboard.down('a');await page.waitForTimeout(300);await page.keyboard.up('a');await page.keyboard.press('Escape');await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);});\n  6 | test('eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed',async({page})=>{test.setTimeout(120000);expect(studioManifest.clips).not.toHaveProperty('dance');await page.goto('/');for(const name of ['Meet Gouri','GouriOS','Engineering workbench','Knowledge library','Achievement shelf','Creative corner','Through the lens','Find your rhythm']){await page.getByRole('button',{name:'Room map',exact:true}).click();await page.locator('.room-map').getByRole('button',{name:new RegExp(name)}).click();await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();if(name==='Find your rhythm'){await expect(page.getByRole('region',{name:'Gallery application'})).toContainText('Bharatanatyam');}await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();}await page.reload();await expect(page.locator('.discovery-summary')).toContainText('8/8');await page.getByRole('button',{name:/Open inventory, 8 of 8/}).click();const inv=page.getByRole('dialog',{name:'Your exploration inventory'});await expect(inv.locator('.collected')).toHaveCount(8);await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Keep my progress'}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','8');await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Reset discoveries',exact:true}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','0');expect((await page.request.get('/assets/character/dance.webp')).status()).toBe(404);});\n    at move (C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:3:526)\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:4:787"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T18:40:30.747Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-two-navigation-ch-d507c-ming-across-seven-viewports\\error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-two-navigation-ch-d507c-ming-across-seven-viewports\\trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                    "column": 526,
-                    "line": 3
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "b02877d26459a0dc9a5c-92713736e40040f44926",
-          "file": "world-v4.spec.ts",
-          "line": 4,
-          "column": 1
-        },
-        {
           "title": "chapter jumps, resizing, OS return and Free Roam preserve the actual story position",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 2,
-                  "parallelIndex": 0,
-                  "status": "timedOut",
-                  "duration": 71212,
-                  "error": {
-                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
-                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                    },
-                    {
-                      "location": {
-                        "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                        "column": 267,
-                        "line": 5
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('canvas[data-renderer=illustrated-2d]')\nExpected: visible\nError: Test timeout of 60000ms exceeded.\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('canvas[data-renderer=illustrated-2d]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('canvas[data-renderer=illustrated-2d]')\u001b[22m\n\n\n  3 | async function move(page:Page,p:number){await page.evaluate(v=>{const r=document.querySelector('.world-experience') as HTMLElement,s=document.querySelector('.world-stage') as HTMLElement,h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));scrollTo({top:r.getBoundingClientRect().top+scrollY-h+v*(r.offsetHeight-s.offsetHeight),behavior:'instant'});},p);await expect.poll(async()=>Number(await page.locator('canvas[data-renderer=illustrated-2d]').getAttribute('data-story-progress'))).toBeCloseTo(p,2);}\n  4 | test('two navigation choices, ten chapters, reversible walking and full-body framing across seven viewports',async({page})=>{test.setTimeout(240000);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();const nav=page.getByRole('navigation',{name:'Primary navigation'});await expect(nav.getByRole('link')).toHaveCount(1);await expect(nav.getByRole('button')).toHaveCount(1);await expect(page.locator('.story-chapter')).toHaveCount(10);for(const [width,height]of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});await page.waitForTimeout(200);for(const p of [2/9,2.72/9,4/9,7/9,8/9,1/9]){await move(page,p);await page.waitForTimeout(120);const b=JSON.parse((await canvas.getAttribute('data-character-bounds'))!),scene=JSON.parse((await canvas.getAttribute('data-scene-size'))!);expect(b.left,`${width} / ${p} left`).toBeGreaterThanOrEqual(-2);expect(b.top).toBeGreaterThanOrEqual(-2);expect(b.right).toBeLessThanOrEqual(scene.width+2);expect(b.bottom).toBeLessThanOrEqual(scene.height+2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}await move(page,2.72/9);await expect(canvas).toHaveAttribute('data-character-action',/^walk/);const x=await canvas.getAttribute('data-character-x');await move(page,8/9);await move(page,2.72/9);expect(await canvas.getAttribute('data-character-x')).toBe(x);}});\n> 5 | test('chapter jumps, resizing, OS return and Free Roam preserve the actual story position',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();for(const chapter of [9,6,3,2]){await page.locator('.chapter-dots button').nth(chapter).click();await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(chapter/9,2);}for(const [width,height]of [[1440,900],[768,1024],[390,844]]){await page.setViewportSize({width,height});await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);await expect.poll(()=>page.locator('#chapter-2').evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))))).toBeLessThan(2);}const y=await page.evaluate(()=>scrollY);const nav=await page.locator('.primary-os-link').boundingBox();await page.mouse.click(nav!.x+nav!.width/2,nav!.y+nav!.height/2);await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);await page.getByRole('button',{name:'Free Roam',exact:true}).click();await expect(canvas).toHaveAttribute('data-character-action','idle');await page.keyboard.down('a');await page.waitForTimeout(300);await page.keyboard.up('a');await page.keyboard.press('Escape');await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);});\n    |                                                                                                                                                                                                                                                                           ^\n  6 | test('eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed',async({page})=>{test.setTimeout(120000);expect(studioManifest.clips).not.toHaveProperty('dance');await page.goto('/');for(const name of ['Meet Gouri','GouriOS','Engineering workbench','Knowledge library','Achievement shelf','Creative corner','Through the lens','Find your rhythm']){await page.getByRole('button',{name:'Room map',exact:true}).click();await page.locator('.room-map').getByRole('button',{name:new RegExp(name)}).click();await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();if(name==='Find your rhythm'){await expect(page.getByRole('region',{name:'Gallery application'})).toContainText('Bharatanatyam');}await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();}await page.reload();await expect(page.locator('.discovery-summary')).toContainText('8/8');await page.getByRole('button',{name:/Open inventory, 8 of 8/}).click();const inv=page.getByRole('dialog',{name:'Your exploration inventory'});await expect(inv.locator('.collected')).toHaveCount(8);await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Keep my progress'}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','8');await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Reset discoveries',exact:true}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','0');expect((await page.request.get('/assets/character/dance.webp')).status()).toBe(404);});\n  7 | test('reduced motion and WebGL fallback retain every chapter and app',async({page})=>{await page.goto('/');await expect(page.locator('canvas[data-renderer=illustrated-2d]')).toBeVisible();await move(page,7/9);await expect(page.locator('canvas')).toHaveAttribute('data-character-action','seated');await page.goto('/?studio-fallback');await expect(page.locator('.world-fallback')).toBeVisible();await expect(page.locator('.story-chapter')).toHaveCount(10);await page.locator('.chapter-dots button').nth(9).click();await expect(page.locator('.active-chapter')).toContainText('connect');await expect(page.locator('.world-stage canvas')).toHaveCount(0);});\n  8 | test('legacy dossier links, gallery paths and readable public resume remain usable without browser errors',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));for(const slug of ['bluetooth-low-energy-discoverer','smart-crop-selection','iot-anti-theft-detector']){await page.goto('/projects/'+slug);await expect(page.getByRole('region',{name:'Projects application'}).locator('.dossier-heading')).toBeVisible();expect(page.url()).toContain('item='+slug);}await page.goto('/my-work#skills');await expect(page.getByRole('region',{name:'Skills application'})).toBeVisible();await page.goto('/resume');await expect(page.locator('main h1')).toContainText('Gouri');expect(await page.locator('main').innerText()).not.toMatch(/\\+91\\s*\\d{5}/);const pdf=await page.request.get('/gouri-parvathy-resume.pdf');expect(pdf.status()).toBe(200);expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');expect(errors).toEqual([]);});\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:5:267"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T23:53:02.073Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-chapter-jumps-res-71006-e-the-actual-story-position\\error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-chapter-jumps-res-71006-e-the-actual-story-position\\trace.zip"
-                    }
-                  ]
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "b02877d26459a0dc9a5c-ecab7a5a172f21b9359c",
-          "file": "world-v4.spec.ts",
-          "line": 5,
-          "column": 1
-        },
-        {
-          "title": "eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 3,
-                  "parallelIndex": 0,
-                  "status": "timedOut",
-                  "duration": 131423,
-                  "error": {
-                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
-                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
-                    },
-                    {
-                      "location": {
-                        "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                        "column": 532,
-                        "line": 6
-                      },
-                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.room-map').getByRole('button', { name: /Meet Gouri/ })\u001b[22m\n\u001b[2m    - locator resolved to <button>…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n\n  4 | test('two navigation choices, ten chapters, reversible walking and full-body framing across seven viewports',async({page})=>{test.setTimeout(240000);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();const nav=page.getByRole('navigation',{name:'Primary navigation'});await expect(nav.getByRole('link')).toHaveCount(1);await expect(nav.getByRole('button')).toHaveCount(1);await expect(page.locator('.story-chapter')).toHaveCount(10);for(const [width,height]of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});await page.waitForTimeout(200);for(const p of [2/9,2.72/9,4/9,7/9,8/9,1/9]){await move(page,p);await page.waitForTimeout(120);const b=JSON.parse((await canvas.getAttribute('data-character-bounds'))!),scene=JSON.parse((await canvas.getAttribute('data-scene-size'))!);expect(b.left,`${width} / ${p} left`).toBeGreaterThanOrEqual(-2);expect(b.top).toBeGreaterThanOrEqual(-2);expect(b.right).toBeLessThanOrEqual(scene.width+2);expect(b.bottom).toBeLessThanOrEqual(scene.height+2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}await move(page,2.72/9);await expect(canvas).toHaveAttribute('data-character-action',/^walk/);const x=await canvas.getAttribute('data-character-x');await move(page,8/9);await move(page,2.72/9);expect(await canvas.getAttribute('data-character-x')).toBe(x);}});\n  5 | test('chapter jumps, resizing, OS return and Free Roam preserve the actual story position',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();for(const chapter of [9,6,3,2]){await page.locator('.chapter-dots button').nth(chapter).click();await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(chapter/9,2);}for(const [width,height]of [[1440,900],[768,1024],[390,844]]){await page.setViewportSize({width,height});await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);await expect.poll(()=>page.locator('#chapter-2').evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))))).toBeLessThan(2);}const y=await page.evaluate(()=>scrollY);const nav=await page.locator('.primary-os-link').boundingBox();await page.mouse.click(nav!.x+nav!.width/2,nav!.y+nav!.height/2);await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);await page.getByRole('button',{name:'Free Roam',exact:true}).click();await expect(canvas).toHaveAttribute('data-character-action','idle');await page.keyboard.down('a');await page.waitForTimeout(300);await page.keyboard.up('a');await page.keyboard.press('Escape');await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);});\n> 6 | test('eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed',async({page})=>{test.setTimeout(120000);expect(studioManifest.clips).not.toHaveProperty('dance');await page.goto('/');for(const name of ['Meet Gouri','GouriOS','Engineering workbench','Knowledge library','Achievement shelf','Creative corner','Through the lens','Find your rhythm']){await page.getByRole('button',{name:'Room map',exact:true}).click();await page.locator('.room-map').getByRole('button',{name:new RegExp(name)}).click();await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();if(name==='Find your rhythm'){await expect(page.getByRole('region',{name:'Gallery application'})).toContainText('Bharatanatyam');}await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();}await page.reload();await expect(page.locator('.discovery-summary')).toContainText('8/8');await page.getByRole('button',{name:/Open inventory, 8 of 8/}).click();const inv=page.getByRole('dialog',{name:'Your exploration inventory'});await expect(inv.locator('.collected')).toHaveCount(8);await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Keep my progress'}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','8');await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Reset discoveries',exact:true}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','0');expect((await page.request.get('/assets/character/dance.webp')).status()).toBe(404);});\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^\n  7 | test('reduced motion and WebGL fallback retain every chapter and app',async({page})=>{await page.goto('/');await expect(page.locator('canvas[data-renderer=illustrated-2d]')).toBeVisible();await move(page,7/9);await expect(page.locator('canvas')).toHaveAttribute('data-character-action','seated');await page.goto('/?studio-fallback');await expect(page.locator('.world-fallback')).toBeVisible();await expect(page.locator('.story-chapter')).toHaveCount(10);await page.locator('.chapter-dots button').nth(9).click();await expect(page.locator('.active-chapter')).toContainText('connect');await expect(page.locator('.world-stage canvas')).toHaveCount(0);});\n  8 | test('legacy dossier links, gallery paths and readable public resume remain usable without browser errors',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));for(const slug of ['bluetooth-low-energy-discoverer','smart-crop-selection','iot-anti-theft-detector']){await page.goto('/projects/'+slug);await expect(page.getByRole('region',{name:'Projects application'}).locator('.dossier-heading')).toBeVisible();expect(page.url()).toContain('item='+slug);}await page.goto('/my-work#skills');await expect(page.getByRole('region',{name:'Skills application'})).toBeVisible();await page.goto('/resume');await expect(page.locator('main h1')).toContainText('Gouri');expect(await page.locator('main').innerText()).not.toMatch(/\\+91\\s*\\d{5}/);const pdf=await page.request.get('/gouri-parvathy-resume.pdf');expect(pdf.status()).toBe(200);expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');expect(errors).toEqual([]);});\n  9 |\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:6:532"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T23:54:30.882Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-eight-room-intera-8eec9-s-absent-reset-is-confirmed\\error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-eight-room-intera-8eec9-s-absent-reset-is-confirmed\\trace.zip"
-                    }
-                  ]
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "b02877d26459a0dc9a5c-60c1a3d821a45db6830f",
-          "file": "world-v4.spec.ts",
-          "line": 6,
-          "column": 1
-        },
-        {
-          "title": "reduced motion and WebGL fallback retain every chapter and app",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 4,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 60764,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('canvas[data-renderer=illustrated-2d]')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('canvas[data-renderer=illustrated-2d]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('canvas[data-renderer=illustrated-2d]')\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('canvas[data-renderer=illustrated-2d]')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('canvas[data-renderer=illustrated-2d]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('canvas[data-renderer=illustrated-2d]')\u001b[22m\n\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:7:175",
-                    "location": {
-                      "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                      "column": 175,
-                      "line": 7
-                    },
-                    "snippet": " \u001b[90m 5 |\u001b[39m test(\u001b[32m'chapter jumps, resizing, OS return and Free Roam preserve the actual story position'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m:\u001b[39m\u001b[35m390\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m844\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m canvas\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas[data-renderer=illustrated-2d]'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m chapter \u001b[36mof\u001b[39m [\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m6\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.chapter-dots button'\u001b[39m)\u001b[33m.\u001b[39mnth(chapter)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(chapter\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [width\u001b[33m,\u001b[39mheight]\u001b[36mof\u001b[39m [[\u001b[35m1440\u001b[39m\u001b[33m,\u001b[39m\u001b[35m900\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m768\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1024\u001b[39m]\u001b[33m,\u001b[39m[\u001b[35m390\u001b[39m\u001b[33m,\u001b[39m\u001b[35m844\u001b[39m]]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m,\u001b[39mheight})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m2\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'#chapter-2'\u001b[39m)\u001b[33m.\u001b[39mevaluate(el\u001b[33m=>\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mtop\u001b[33m-\u001b[39mparseFloat(getComputedStyle(document\u001b[33m.\u001b[39mdocumentElement)\u001b[33m.\u001b[39mgetPropertyValue(\u001b[32m'--header-height'\u001b[39m)))))\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mconst\u001b[39m y\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mscrollY)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m nav\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.primary-os-link'\u001b[39m)\u001b[33m.\u001b[39mboundingBox()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(nav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mx\u001b[33m+\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mwidth\u001b[33m/\u001b[39m\u001b[35m2\u001b[39m\u001b[33m,\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my\u001b[33m+\u001b[39mnav\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mheight\u001b[33m/\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'GouriOS virtual computer'\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Close GouriOS'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mscrollY)\u001b[33m-\u001b[39my))\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Free Roam'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(canvas)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-character-action'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'idle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mdown(\u001b[32m'a'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mup(\u001b[32m'a'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m\u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m canvas\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-story-progress'\u001b[39m)))\u001b[33m.\u001b[39mtoBeCloseTo(\u001b[35m2\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m\u001b[33m,\u001b[39m\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m test(\u001b[32m'eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{test\u001b[33m.\u001b[39msetTimeout(\u001b[35m120000\u001b[39m)\u001b[33m;\u001b[39mexpect(studioManifest\u001b[33m.\u001b[39mclips)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoHaveProperty(\u001b[32m'dance'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m name \u001b[36mof\u001b[39m [\u001b[32m'Meet Gouri'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'GouriOS'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Engineering workbench'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Knowledge library'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Achievement shelf'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Creative corner'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Through the lens'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'Find your rhythm'\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Room map'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.room-map'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(name)})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'GouriOS virtual computer'\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(name\u001b[33m===\u001b[39m\u001b[32m'Find your rhythm'\u001b[39m){\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Gallery application'\u001b[39m}))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Bharatanatyam'\u001b[39m)\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Close GouriOS'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.discovery-summary'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'8/8'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/Open inventory, 8 of 8/\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m inv\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Your exploration inventory'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mlocator(\u001b[32m'.collected'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset exploration progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Keep my progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'progressbar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'value'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'8'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset exploration progress'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reset discoveries'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(inv\u001b[33m.\u001b[39mgetByRole(\u001b[32m'progressbar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'value'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'0'\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/assets/character/dance.webp'\u001b[39m))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 7 |\u001b[39m test(\u001b[32m'reduced motion and WebGL fallback retain every chapter and app'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas[data-renderer=illustrated-2d]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m move(page\u001b[33m,\u001b[39m\u001b[35m7\u001b[39m\u001b[33m/\u001b[39m\u001b[35m9\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'canvas'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-character-action'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'seated'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/?studio-fallback'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.world-fallback'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.story-chapter'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.chapter-dots button'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m9\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.active-chapter'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'connect'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.world-stage canvas'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 8 |\u001b[39m test(\u001b[32m'legacy dossier links, gallery paths and readable public resume remain usable without browser errors'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m errors\u001b[33m:\u001b[39mstring[]\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'pageerror'\u001b[39m\u001b[33m,\u001b[39me\u001b[33m=>\u001b[39merrors\u001b[33m.\u001b[39mpush(e\u001b[33m.\u001b[39mmessage))\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m slug \u001b[36mof\u001b[39m [\u001b[32m'bluetooth-low-energy-discoverer'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'smart-crop-selection'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'iot-anti-theft-detector'\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/projects/'\u001b[39m\u001b[33m+\u001b[39mslug)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Projects application'\u001b[39m})\u001b[33m.\u001b[39mlocator(\u001b[32m'.dossier-heading'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39mexpect(page\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mtoContain(\u001b[32m'item='\u001b[39m\u001b[33m+\u001b[39mslug)\u001b[33m;\u001b[39m}\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/my-work#skills'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Skills application'\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/resume'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'main h1'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Gouri'\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\+91\\s*\\d{5}/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pdf\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(\u001b[32m'/gouri-parvathy-resume.pdf'\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m pdf\u001b[33m.\u001b[39mbody())\u001b[33m.\u001b[39msubarray(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m4\u001b[39m)\u001b[33m.\u001b[39mtoString())\u001b[33m.\u001b[39mtoBe(\u001b[32m'%PDF'\u001b[39m)\u001b[33m;\u001b[39mexpect(errors)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 9 |\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                        "column": 175,
-                        "line": 7
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('canvas[data-renderer=illustrated-2d]')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('canvas[data-renderer=illustrated-2d]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('canvas[data-renderer=illustrated-2d]')\u001b[22m\n\n\n  5 | test('chapter jumps, resizing, OS return and Free Roam preserve the actual story position',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');const canvas=page.locator('canvas[data-renderer=illustrated-2d]');await expect(canvas).toBeVisible();for(const chapter of [9,6,3,2]){await page.locator('.chapter-dots button').nth(chapter).click();await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(chapter/9,2);}for(const [width,height]of [[1440,900],[768,1024],[390,844]]){await page.setViewportSize({width,height});await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);await expect.poll(()=>page.locator('#chapter-2').evaluate(el=>Math.abs(el.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))))).toBeLessThan(2);}const y=await page.evaluate(()=>scrollY);const nav=await page.locator('.primary-os-link').boundingBox();await page.mouse.click(nav!.x+nav!.width/2,nav!.y+nav!.height/2);await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);await page.getByRole('button',{name:'Free Roam',exact:true}).click();await expect(canvas).toHaveAttribute('data-character-action','idle');await page.keyboard.down('a');await page.waitForTimeout(300);await page.keyboard.up('a');await page.keyboard.press('Escape');await expect.poll(async()=>Number(await canvas.getAttribute('data-story-progress'))).toBeCloseTo(2/9,2);});\n  6 | test('eight room interactions discover relevant apps; unwanted dance remains absent; reset is confirmed',async({page})=>{test.setTimeout(120000);expect(studioManifest.clips).not.toHaveProperty('dance');await page.goto('/');for(const name of ['Meet Gouri','GouriOS','Engineering workbench','Knowledge library','Achievement shelf','Creative corner','Through the lens','Find your rhythm']){await page.getByRole('button',{name:'Room map',exact:true}).click();await page.locator('.room-map').getByRole('button',{name:new RegExp(name)}).click();await expect(page.getByRole('dialog',{name:'GouriOS virtual computer'})).toBeVisible();if(name==='Find your rhythm'){await expect(page.getByRole('region',{name:'Gallery application'})).toContainText('Bharatanatyam');}await page.getByRole('button',{name:'Close GouriOS',exact:true}).click();}await page.reload();await expect(page.locator('.discovery-summary')).toContainText('8/8');await page.getByRole('button',{name:/Open inventory, 8 of 8/}).click();const inv=page.getByRole('dialog',{name:'Your exploration inventory'});await expect(inv.locator('.collected')).toHaveCount(8);await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Keep my progress'}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','8');await inv.getByRole('button',{name:'Reset exploration progress'}).click();await page.getByRole('button',{name:'Reset discoveries',exact:true}).click();await expect(inv.getByRole('progressbar')).toHaveAttribute('value','0');expect((await page.request.get('/assets/character/dance.webp')).status()).toBe(404);});\n> 7 | test('reduced motion and WebGL fallback retain every chapter and app',async({page})=>{await page.goto('/');await expect(page.locator('canvas[data-renderer=illustrated-2d]')).toBeVisible();await move(page,7/9);await expect(page.locator('canvas')).toHaveAttribute('data-character-action','seated');await page.goto('/?studio-fallback');await expect(page.locator('.world-fallback')).toBeVisible();await expect(page.locator('.story-chapter')).toHaveCount(10);await page.locator('.chapter-dots button').nth(9).click();await expect(page.locator('.active-chapter')).toContainText('connect');await expect(page.locator('.world-stage canvas')).toHaveCount(0);});\n    |                                                                                                                                                                               ^\n  8 | test('legacy dossier links, gallery paths and readable public resume remain usable without browser errors',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));for(const slug of ['bluetooth-low-energy-discoverer','smart-crop-selection','iot-anti-theft-detector']){await page.goto('/projects/'+slug);await expect(page.getByRole('region',{name:'Projects application'}).locator('.dossier-heading')).toBeVisible();expect(page.url()).toContain('item='+slug);}await page.goto('/my-work#skills');await expect(page.getByRole('region',{name:'Skills application'})).toBeVisible();await page.goto('/resume');await expect(page.locator('main h1')).toContainText('Gouri');expect(await page.locator('main').innerText()).not.toMatch(/\\+91\\s*\\d{5}/);const pdf=await page.request.get('/gouri-parvathy-resume.pdf');expect(pdf.status()).toBe(200);expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');expect(errors).toEqual([]);});\n  9 |\n    at C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts:7:175"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-30T23:56:56.625Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-reduced-motion-an-efe86-etain-every-chapter-and-app\\error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "C:\\Users\\prgou\\Portfolio\\test-results\\world-v4-reduced-motion-an-efe86-etain-every-chapter-and-app\\trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "C:\\Users\\prgou\\Portfolio\\tests\\world-v4.spec.ts",
-                    "column": 175,
-                    "line": 7
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "b02877d26459a0dc9a5c-78d1781b226fb5c694d8",
-          "file": "world-v4.spec.ts",
-          "line": 7,
-          "column": 1
-        },
-        {
-          "title": "legacy dossier links, gallery paths and readable public resume remain usable without browser errors",
           "ok": true,
           "tags": [],
           "tests": [
@@ -1236,15 +569,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 5,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 54642,
+                  "duration": 13004,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T23:58:07.498Z",
+                  "startTime": "2026-12-06T04:56:28.558Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1252,9 +585,9 @@
               "status": "expected"
             }
           ],
-          "id": "b02877d26459a0dc9a5c-1ea01ddd00f988f50ee2",
+          "id": "b02877d26459a0dc9a5c-ecab7a5a172f21b9359c",
           "file": "world-v4.spec.ts",
-          "line": 8,
+          "line": 5,
           "column": 1
         }
       ]
@@ -1262,11 +595,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T18:38:01.232Z",
-    "duration": 19270090.801,
-    "expected": 23,
+    "startTime": "2026-12-06T04:55:58.635Z",
+    "duration": 44304.59299999999,
+    "expected": 13,
     "skipped": 0,
-    "unexpected": 5,
+    "unexpected": 0,
     "flaky": 0
   }
 }

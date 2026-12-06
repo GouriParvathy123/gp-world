@@ -1,0 +1,342 @@
+{
+  "vibe-coding": {
+    "id": "vibe-coding",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-06T04:53:04.582Z",
+    "assets": {
+      "seated.webp": {
+        "src": "/assets/character/outfits/vibe-coding/seated.webp",
+        "sha256": "cf4fa1be515943390609a83e548ff6e5a29e6a6326102f7448066b8ebe824463",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "seated-wave.webp": {
+        "src": "/assets/character/outfits/vibe-coding/seated-wave.webp",
+        "sha256": "2cc3659c819fa5955540b3ca7f5997f0cc255fd34c83be14a07040be7376e69a",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "blink.webp": {
+        "src": "/assets/character/outfits/vibe-coding/blink.webp",
+        "sha256": "507b27b7e52263c9cac5b8ce0be620a522357e4a5d299d672b7dd268a55bbd9d",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk.webp": {
+        "src": "/assets/character/outfits/vibe-coding/walk.webp",
+        "sha256": "d5441d0a3de7a2419ad4aa7f7f69b0cd2b1330ec5f44d296d430a9df1113248a",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-front.webp": {
+        "src": "/assets/character/outfits/vibe-coding/walk-front.webp",
+        "sha256": "627602746d711c0634e31bd7fbd916749ca1276e32e1dcf01939c74ceb9d9d5f",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-back.webp": {
+        "src": "/assets/character/outfits/vibe-coding/walk-back.webp",
+        "sha256": "849de17d5b842cb3ff9b0bc4be406c7438637157c1da6c944a22f028ad2cdbc4",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "stand.webp": {
+        "src": "/assets/character/outfits/vibe-coding/stand.webp",
+        "sha256": "a1f53c0a99475fb8944e5b0aa1013e668c2fbb3dd47f79b69ded256996b9bdc3",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "poses.webp": {
+        "src": "/assets/character/outfits/vibe-coding/poses.webp",
+        "sha256": "a701bc91ee5ad4b3941d4d6c8fd180b9174702cc24909f62ab35451b6be990c9",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "reading.webp": {
+        "src": "/assets/character/outfits/vibe-coding/reading.webp",
+        "sha256": "3711fbba632db9bf407c4af520c38e6fb1c6c2095eaf3ab6fa0e963a2fac2ad1",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "typing.webp": {
+        "src": "/assets/character/outfits/vibe-coding/typing.webp",
+        "sha256": "f79c3f6fd210e455508d8505ff1579cc8c6500a3cf19b46f6fff827f6a5c1673",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "painting.webp": {
+        "src": "/assets/character/outfits/vibe-coding/painting.webp",
+        "sha256": "28be4a6b2a46bea061b20325445a9414d9c020f9595c1434dcb7b6ef8fe99eba",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "camera.webp": {
+        "src": "/assets/character/outfits/vibe-coding/camera.webp",
+        "sha256": "d508718e8bb7d16d246d16b78f6d07659678e000e29b13b3f35d2d2d79e15ea2",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "electronics.webp": {
+        "src": "/assets/character/outfits/vibe-coding/electronics.webp",
+        "sha256": "6e74b649777ce4099e3b5f93ca3aefd101e34b5ae7ccc722b0864ba7b9fb69d2",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "coding.webp": {
+        "src": "/assets/character/outfits/vibe-coding/coding.webp",
+        "sha256": "eb876ad5196dfab880b1cce43ca53f27b8a95fdd3fe252f8834ddda5287893fd",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      }
+    },
+    "coding": {
+      "src": "/assets/character/outfits/vibe-coding/coding.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 600,
+          "worldHeight": 475
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 700,
+          "worldHeight": 475
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 600,
+          "worldHeight": 475
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 700,
+          "worldHeight": 475
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110,
+          "worldHeight": 475
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 700,
+          "worldHeight": 475
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    }
+  }
+}
