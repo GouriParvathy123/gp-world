@@ -1,0 +1,21 @@
+﻿import {test,expect} from '@playwright/test';
+test('atelier draft, favorites, search, history and preview settings remain independent',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/gourios?app=Wardrobe');const app=page.getByRole('region',{name:'Wardrobe application'});
+ const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gp-character-v1')||'{}').applied);
+ await expect.poll(stored).toBeTruthy();const original=await stored();
+ await app.getByRole('button',{name:'Preview Cozy Study',exact:true}).first().click();
+ expect(await stored()).toEqual(original);
+ await app.getByRole('button',{name:'Save Cozy Study',exact:true}).click();
+ await app.getByRole('button',{name:/Saved Looks/}).click();await expect(app.locator('.atelier-card')).toHaveCount(1);
+ await app.getByRole('button',{name:'List view'}).click();await expect(app.locator('.atelier-grid')).toHaveClass(/is-list/);
+ await app.getByLabel('Search looks',{exact:true}).fill('missing outfit');await expect(app.getByText('No looks found.',{exact:false})).toBeVisible();await app.getByRole('button',{name:'Clear search'}).click();
+ await app.getByRole('button',{name:'Apply appearance'}).click();expect((await stored()).outfitId).toBe('cozy-study');
+ await app.getByRole('button',{name:'History',exact:true}).click();await expect(app.locator('.atelier-history')).toContainText('Cozy Study');
+ await page.reload();await app.getByRole('button',{name:/Saved Looks/}).click();await expect(app.locator('.atelier-card')).toHaveCount(1);
+ await app.getByRole('button',{name:'Next outfit'}).click();await app.getByRole('button',{name:'Cancel Changes'}).click();await expect(app.locator('.atelier-inspector h3')).toHaveText('Cozy Study');
+ await app.getByRole('button',{name:'Restore Original'}).click();expect((await stored()).outfitId).toBeUndefined();
+ await app.getByRole('button',{name:'Expand preview'}).click();const expanded=page.getByRole('dialog',{name:'Expanded character preview'});await expect(expanded).toBeVisible();await page.keyboard.press('Escape');await expect(expanded).toHaveCount(0);
+ await app.getByRole('button',{name:'Walking',exact:true}).click();await expect(app.locator('.wardrobe-sprite')).toHaveAttribute('style',/walk.webp/);
+ await app.getByLabel('Loop',{exact:true}).uncheck();await page.waitForTimeout(1300);const style=await app.locator('.wardrobe-sprite').getAttribute('style');await page.waitForTimeout(250);expect(await app.locator('.wardrobe-sprite').getAttribute('style')).toBe(style);
+ const footer=await app.locator('.atelier-footer').boundingBox(),dock=await page.locator('.os-taskbar').boundingBox();expect(footer!.y+footer!.height).toBeLessThanOrEqual(dock!.y);
+});
