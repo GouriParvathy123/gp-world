@@ -1,0 +1,92 @@
+[
+  {
+    "id": "original",
+    "source": "public/assets/character/seated.webp",
+    "sha256": "8fb1fb9a3b951485aad51d35798fcc35b040edba20e313a8baaab24f024fb6dc",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 991,
+      "height": 1099,
+      "left": 115,
+      "top": 69
+    }
+  },
+  {
+    "id": "vibe-coding",
+    "source": "public/assets/character/outfits/vibe-coding/seated.webp",
+    "sha256": "cf4fa1be515943390609a83e548ff6e5a29e6a6326102f7448066b8ebe824463",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 886,
+      "height": 1115,
+      "left": 221,
+      "top": 54
+    }
+  },
+  {
+    "id": "cozy-study",
+    "source": "public/assets/character/outfits/cozy-study/seated.webp",
+    "sha256": "0579afcdbd8d81cf0f1e7ccf7f110c6d8f4d2561312bc1ed09c29ef120d31e85",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 852,
+      "height": 1111,
+      "left": 250,
+      "top": 57
+    }
+  },
+  {
+    "id": "creative-afternoon",
+    "source": "public/assets/character/outfits/creative-afternoon/seated.webp",
+    "sha256": "95f2e0dc99b95fcad0cf2f6ab29489c5e0dfe4bc67065bf3b37e70a0b2d462a0",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 993,
+      "height": 1104,
+      "left": 115,
+      "top": 64
+    }
+  },
+  {
+    "id": "midnight-debugging",
+    "source": "public/assets/character/outfits/midnight-debugging/seated.webp",
+    "sha256": "11afd9755bbded128a0108665fcc8e73a2e2e649aee9027826f29647ecef5413",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 985,
+      "height": 1068,
+      "left": 123,
+      "top": 101
+    }
+  },
+  {
+    "id": "weekend-studio",
+    "source": "public/assets/character/outfits/weekend-studio/seated.webp",
+    "sha256": "2d2cebaf87ccb87a9745b5998ec18897c93af937aac8cee36b66248e2d33cea1",
+    "original": {
+      "width": 1254,
+      "height": 1254
+    },
+    "trim": {
+      "width": 998,
+      "height": 1104,
+      "left": 112,
+      "top": 65
+    }
+  }
+]
