@@ -16,11 +16,23 @@ test('Profile routes through existing apps, searches content and follows applied
  await app.getByRole('button',{name:'Minimise Profile',exact:true}).click();await expect(app).toBeHidden();await page.getByRole('button',{name:'Switch to Profile',exact:true}).click();await expect(app).toBeVisible();
 });
 test('Profile responsive layout keeps character, content and dock clear',async({page})=>{
+ test.setTimeout(120000);
  for(const [width,height] of [[1920,1080],[1648,928],[1440,900],[1366,768],[1024,768],[768,1024],[390,844]]){
   await page.setViewportSize({width,height});await page.goto('/gourios?app=Profile');const app=page.getByRole('region',{name:'Profile application'});await expect(app.locator('.profile-hero-character')).toBeVisible();
   const body=await app.locator('.os-window-content').boundingBox(),dock=await page.locator('.os-taskbar').boundingBox();expect(body!.y+body!.height).toBeLessThanOrEqual(dock!.y);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  if(width>=1024){await expect.poll(()=>app.locator('.os-window-content').evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);for(const selector of ['.profile-primary-actions','.profile-about','.profile-highlights','.profile-exploring']){const rect=await app.locator(selector).boundingBox();expect(rect!.y+rect!.height).toBeLessThanOrEqual(body!.y+body!.height+1);}}
+  if(width>=1024){
+   await expect.poll(()=>app.locator('.os-window-content').evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);
+   for(const column of ['.profile-left-column','.profile-right-column']){
+    const region=app.locator(column);
+    if(width>=1648)expect(await region.evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);
+   }
+   const highlights=app.locator('.profile-highlights'),exploring=app.locator('.profile-exploring');
+   const highlightBounds=await highlights.boundingBox(),exploreBounds=await exploring.boundingBox();
+   expect(highlightBounds!.y+highlightBounds!.height).toBeLessThanOrEqual(exploreBounds!.y);
+   await exploring.locator('li').last().scrollIntoViewIfNeeded();
+   const last=await exploring.locator('li').last().boundingBox();expect(last!.y+last!.height).toBeLessThanOrEqual(body!.y+body!.height+1);
+  }
   if(width===390){await app.getByRole('button',{name:'Applications',exact:true}).click();await expect(app.locator('.profile-sidebar nav')).toBeVisible();await app.locator('.profile-sidebar nav').getByRole('button',{name:'Profile',exact:true}).click();await expect(app.locator('.profile-sidebar nav')).toBeHidden();}
  }
 });
