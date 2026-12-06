@@ -1121,5 +1121,266 @@
         }
       }
     }
+  },
+  "weekend-studio": {
+    "id": "weekend-studio",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-06T06:44:14.379Z",
+    "assets": {
+      "seated.webp": {
+        "src": "/assets/character/outfits/weekend-studio/seated.webp",
+        "sha256": "2d2cebaf87ccb87a9745b5998ec18897c93af937aac8cee36b66248e2d33cea1",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "seated-wave.webp": {
+        "src": "/assets/character/outfits/weekend-studio/seated-wave.webp",
+        "sha256": "b912786938b4bf1735c4d57799070b030df3eaf2b5808e961fe85b8901958833",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "blink.webp": {
+        "src": "/assets/character/outfits/weekend-studio/blink.webp",
+        "sha256": "d0e5c03c8d6c13f3f51e908ff3d5d7f822eb2a928c5cd0bb444984094570097b",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk.webp": {
+        "src": "/assets/character/outfits/weekend-studio/walk.webp",
+        "sha256": "84bc6779288aa3bf44ab0d823ed4ed46201cd20ebe9c50a9895d34156ca968d6",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-front.webp": {
+        "src": "/assets/character/outfits/weekend-studio/walk-front.webp",
+        "sha256": "b3b312b0c718b20aea338b87f2cbf61fbafd25632906a45c5c2c8a8429a42bbc",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-back.webp": {
+        "src": "/assets/character/outfits/weekend-studio/walk-back.webp",
+        "sha256": "14603e13fb15167319e6a3bd16c8e89616641f90571431dfd80921cfee58cf01",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "stand.webp": {
+        "src": "/assets/character/outfits/weekend-studio/stand.webp",
+        "sha256": "05ba15f7190390ed947280112fa95e3969627894e34184c86bbf40537f0e9c25",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "poses.webp": {
+        "src": "/assets/character/outfits/weekend-studio/poses.webp",
+        "sha256": "931f889b954d7a0b8c332275ac571ecc12276c86e68ffa98d3c0394389f158db",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "reading.webp": {
+        "src": "/assets/character/outfits/weekend-studio/reading.webp",
+        "sha256": "bee12603d15b3b3555ec237202d9068cf7cd7f344c3bcb9e22174c30d1208763",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "typing.webp": {
+        "src": "/assets/character/outfits/weekend-studio/typing.webp",
+        "sha256": "421817688c5e4516161cadaf2ecf36a048b208da4ce9487132826091c5fb77dd",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "painting.webp": {
+        "src": "/assets/character/outfits/weekend-studio/painting.webp",
+        "sha256": "58aae0138ee8cf08d3461dc66281590f9eb1201564bc5c732724dffe4d9c68ac",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "camera.webp": {
+        "src": "/assets/character/outfits/weekend-studio/camera.webp",
+        "sha256": "3a27e4a8e26dc3bcea9690f9c882874c765aff59a912155c309c16c8e60665fb",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "electronics.webp": {
+        "src": "/assets/character/outfits/weekend-studio/electronics.webp",
+        "sha256": "404a3cce5145abe4a9b20f7b4690eae1b585cdbfc8039c8c026ff4d3e5fb686d",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      }
+    }
   }
 }
