@@ -599,5 +599,266 @@
         }
       }
     }
+  },
+  "creative-afternoon": {
+    "id": "creative-afternoon",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-06T05:42:13.970Z",
+    "assets": {
+      "seated.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/seated.webp",
+        "sha256": "95f2e0dc99b95fcad0cf2f6ab29489c5e0dfe4bc67065bf3b37e70a0b2d462a0",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "seated-wave.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/seated-wave.webp",
+        "sha256": "b4481b018940f269fb531bec7c84c5ed4e26dcf80e59e541cc01fd9c2d5b2858",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "blink.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/blink.webp",
+        "sha256": "9545aae7251684f66f0619c5728f52758ff50f232f5adb55a9e7a802bee93dfa",
+        "width": 1254,
+        "height": 1254,
+        "transparent": true,
+        "reviewedCells": [
+          0
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/walk.webp",
+        "sha256": "817ab13f1ed5287c777efa809cac7b71808400ac5949e86265748bfe438ef7b9",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-front.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/walk-front.webp",
+        "sha256": "ea251e241b2d8ef4b62bc1722fb8a077fd08695dad5960240658fd929ad688ff",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "walk-back.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/walk-back.webp",
+        "sha256": "37c8016f2baecbd9ae46f954067c3eb52ef9dadc1b435fc2a52109013a0c0f7a",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "stand.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/stand.webp",
+        "sha256": "f55c76692c8bd490bed998ccd3e1d8a4706c5c9a3b77b50b939ebd3fbedfe526",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "poses.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/poses.webp",
+        "sha256": "563c973db5009c5335851c68b14d1e7917a233ac6e85497aa9dbd1ae8df905e7",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "reading.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/reading.webp",
+        "sha256": "aac2a49399b15b8a8b4c0c2c72f705dba535824b9d6f5bda52d13a9120bfc172",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "typing.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/typing.webp",
+        "sha256": "c7cdf8ee9f72e503a6ef696e80ff874d74c9ab2a6241490a9d87b1324d4fcebc",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "painting.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/painting.webp",
+        "sha256": "2f8feb92b9f9202b5ebda5ffdeffe93616210aef4463d7e12d90bbd147300f9f",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "camera.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/camera.webp",
+        "sha256": "9a8f28e8a0283e62e1ee3885a03db43c36984928c4dbb1ff6647bd4735ef3eb6",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      },
+      "electronics.webp": {
+        "src": "/assets/character/outfits/creative-afternoon/electronics.webp",
+        "sha256": "5cddc3e79450c657b9244811083a47e21a388768bb6423f4d064af831d551767",
+        "width": 1536,
+        "height": 1024,
+        "transparent": true,
+        "reviewedCells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "review": {
+          "identity": true,
+          "registration": true,
+          "transparency": true,
+          "playback": true
+        }
+      }
+    }
   }
 }
