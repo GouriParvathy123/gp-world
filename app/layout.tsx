@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource/instrument-serif/400.css';
 import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/500.css';
 import '@fontsource/manrope/600.css';
@@ -9,6 +10,7 @@ import './globals.css';
 import '@/styles/living-studio.css';
 import '@/styles/gp-world-4.css';
 import '@/styles/wardrobe.css';
+import '@/styles/gourios-premium.css';
 import { Shell } from '@/components/shell';
 import { profile } from '@/content/portfolio';
 import { isPublic, siteUrl } from '@/lib/site';
