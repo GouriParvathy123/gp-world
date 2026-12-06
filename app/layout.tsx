@@ -12,6 +12,7 @@ import '@/styles/gp-world-4.css';
 import '@/styles/wardrobe.css';
 import '@/styles/gourios-premium.css';
 import '@/styles/wardrobe-atelier.css';
+import '@/styles/profile-studio.css';
 import { Shell } from '@/components/shell';
 import { profile } from '@/content/portfolio';
 import { isPublic, siteUrl } from '@/lib/site';
