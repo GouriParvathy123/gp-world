@@ -39,11 +39,17 @@ Installed at `public/assets/character/outfits/creative-afternoon/`: 13 reviewed 
 
 Real Chrome playback reached every frame in all 17 clips. Installed app checks passed appearance actions, persistence, portrait, companion, Free Roam, desktop/mobile and day/night with no JavaScript errors. Actual screenshots, contact sheets, animated previews and per-file playback hashes are in `private/assets/outfit-packs/creative-afternoon/review/`.
 
+## Midnight Debugging
+
+Installed at `public/assets/character/outfits/midnight-debugging/`: 13 reviewed assets, 59 registered cells and 17 clips. Burgundy hoodie, charcoal trousers, curly ponytail and normal cream headphones follow the technically reviewed seated anchor. A 0.98 transition correction protected a curl at the cell edge. Face-based registration corrected up to 61 pixels of generated painting-column drift without clipping; the explicit 0.12-cell horizontal limit is recorded.
+
+All 17 clips passed actual browser playback. Installed app checks passed Apply/Cancel/reset, persistence, activities, Free Roam, portrait, companion, desktop/mobile and day/night with no JavaScript errors. Native contacts, animation previews, playback hashes and screenshots are in the pack private review directory.
+
 ## Remaining collection and resume point
 
-Original Gouri, Vibe Coding, Cozy Study and Creative Afternoon are wearable. Midnight Debugging, Weekend Studio, Matcha Morning and Classic Mocha remain disabled until their complete packs are reviewed.
+Original Gouri plus Vibe Coding, Cozy Study, Creative Afternoon and Midnight Debugging are wearable. Weekend Studio, Matcha Morning and Classic Mocha remain disabled until complete packs are reviewed.
 
-Process one outfit at a time. The next asset is **Midnight Debugging / seated.png**, using original seated artwork and full-scene identity reference: burgundy oversized hoodie, charcoal trousers, curly ponytail and normal cream headphones, no glasses or flower. Review that anchor before generating its standing poses and walking sheets. Each remaining outfit needs all 13 files and 59 registered cells. Do not regenerate completed Vibe Coding, Cozy Study or Creative Afternoon artwork.
+Process one outfit at a time. The next asset is **Weekend Studio / seated.png**, using original seated artwork and full-scene identity reference: powder blue modest relaxed top, wide-leg blue jeans and half-up curls, minimal accessories/no headphones, glasses or flower. Review that anchor before generating its standing poses and walking sheets. Each remaining outfit needs all 13 files and 59 registered cells. Do not regenerate the four completed packs.
 
 Persistent asset state: `private/assets/outfit-packs/progress.json` and each outfit's `progress.json`. The public reviewed registry is `content/outfit-packs.generated.json`.
 
@@ -65,6 +71,7 @@ Persistent asset state: `private/assets/outfit-packs/progress.json` and each out
 
 - `61ce78f`: complete Vibe Coding pack and shared wardrobe integration on develop.
 - `9304c9e`: complete Cozy Study and reviewed closed-eye accessory corrections.
-- Creative Afternoon milestone follows in local develop history. No upload or deployment is part of this task.
+- `38dde65`: complete Creative Afternoon pack.
+- Midnight Debugging milestone follows in local develop history. No upload or deployment is part of this task.
 
 Reviewed replacements require an explicit correction reason at import, archive earlier versions, and require a fresh hash-bound playback/review before `--release --replace-reviewed`. All import/release checks now reject partly opaque image corners. `assemble-outfit-cell.mjs` supports precise correction of one generated atlas cell without altering the other five.

@@ -1,0 +1,980 @@
+{
+  "id": "midnight-debugging",
+  "status": "reviewed",
+  "reviewedAt": "2026-12-06T06:12:19.479Z",
+  "assets": {
+    "seated.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/seated.webp",
+      "sha256": "11afd9755bbded128a0108665fcc8e73a2e2e649aee9027826f29647ecef5413",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "seated-wave.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/seated-wave.webp",
+      "sha256": "9426ba53ec0b3f4cbd740707709e6de459e420cd04d9fba64f755ccfc6e21927",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "blink.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/blink.webp",
+      "sha256": "9766aa80a10fbaddaf7c0eb5e8f3d913c18e415555220c990d3f6e8e35e45601",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/walk.webp",
+      "sha256": "3cf62cf81223d8725cec854de7ddc145b040687d0c5fc2726fd8281173d25c6c",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk-front.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-front.webp",
+      "sha256": "906f32de59a04c4080e716c5c544d71c7f26577a27b82fbcdffd9bc881b3416a",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk-back.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-back.webp",
+      "sha256": "eeab15372dead254f088059b33d186438140d49d51533b16f6b4644dc297f397",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "stand.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/stand.webp",
+      "sha256": "ddc0168d30ee7c42209af4910e51fce9ef12dc9647d1aeca43c0037074ac34a8",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "poses.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/poses.webp",
+      "sha256": "70980fce2a278d6ad50edf6cb39168bcdc55a460c00d9377a75d7d2e30b58486",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "reading.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/reading.webp",
+      "sha256": "aeb697334d1f5a91d571938c7e3386a5c7684d842bf1a28c0bcbb2f7c82a1d12",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "typing.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/typing.webp",
+      "sha256": "bb6b706e597d28055bf39c580064faf0911e6f6a2d14a6441601ac917feb8eae",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "painting.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/painting.webp",
+      "sha256": "a95ac29c0b50098ffbe1fc758e0abdfd9923b9d7ea2cb745198f3782b0d3bc4f",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "camera.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/camera.webp",
+      "sha256": "ac927005e445416e8ee3aa2f0c4ac68b9f994cc4c422d427f5f382e02c63bf61",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "electronics.webp": {
+      "src": "/assets/character/outfits/midnight-debugging/electronics.webp",
+      "sha256": "75e763cbb7690cf0becc9867de694323211e65efc96ba0ddb185c6fc19ec53d8",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    }
+  },
+  "appearance": {
+    "id": "midnight-debugging",
+    "name": "Midnight Debugging",
+    "description": "Burgundy hoodie, charcoal trousers and a curly ponytail.",
+    "top": "oversized-hoodie",
+    "topColour": "burgundy",
+    "bottom": "relaxed-trousers",
+    "bottomColour": "charcoal",
+    "hairstyle": "curly-ponytail",
+    "headphones": true,
+    "flower": false,
+    "glasses": false
+  },
+  "clips": {
+    "seated": {
+      "src": "/assets/character/outfits/midnight-debugging/seated.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 5000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "seated-wave": {
+      "src": "/assets/character/outfits/midnight-debugging/seated-wave.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 1200
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "blink": {
+      "src": "/assets/character/outfits/midnight-debugging/blink.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 140
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "walk": {
+      "src": "/assets/character/outfits/midnight-debugging/walk.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "walk-front": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-front.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "walk-back": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-back.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle-front": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-front.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle-back": {
+      "src": "/assets/character/outfits/midnight-debugging/walk-back.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "stand": {
+      "src": "/assets/character/outfits/midnight-debugging/stand.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 475,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 480,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 500,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.89
+          }
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 550,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.95
+          }
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 590,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.98
+          }
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 600,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.97
+          }
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "sit": {
+      "src": "/assets/character/outfits/midnight-debugging/stand.webp",
+      "frames": [
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 600,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.97
+          }
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 590,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.98
+          }
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 550,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.95
+          }
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 500,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.89
+          }
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 480,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 475,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle": {
+      "src": "/assets/character/outfits/midnight-debugging/poses.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1500
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "read": {
+      "src": "/assets/character/outfits/midnight-debugging/reading.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "type": {
+      "src": "/assets/character/outfits/midnight-debugging/typing.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.985
+      }
+    },
+    "paint": {
+      "src": "/assets/character/outfits/midnight-debugging/painting.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      }
+    },
+    "camera": {
+      "src": "/assets/character/outfits/midnight-debugging/camera.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.97
+      }
+    },
+    "electronics": {
+      "src": "/assets/character/outfits/midnight-debugging/electronics.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.97
+      }
+    },
+    "wave": {
+      "src": "/assets/character/outfits/midnight-debugging/poses.webp",
+      "frames": [
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 1500
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    }
+  },
+  "coverage": {
+    "registeredClipKeys": 17,
+    "uniqueRegisteredCells": 59,
+    "additionalCodingCells": 0
+  }
+}
