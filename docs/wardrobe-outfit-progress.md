@@ -23,11 +23,21 @@ The wardrobe keeps its cream/olive theme with a mirror preview, real outfit thum
 
 The mask editor and original garment masks are preserved. Garment mask development remains paused. No deployment, push or main merge was performed.
 
+## Cozy Study
+
+Cozy Study is installed in `public/assets/character/outfits/cozy-study/` with all 13 assets, 59 registered cells and 17 clips. Its seated anchor passed assistant technical/visual review against the original artwork and requested outfit specification; no separate user approval is claimed. Lavender cable knit, cream trousers, high curly bun and glasses remain consistent in supported frames.
+
+Corrections addressed long hair in the first typing generation, missing glasses in the closed-eye electronics/camera frames and a pale reading matte fringe. A whole-sheet camera correction with partly opaque background was rejected. The final generated camera cell was registered and packed into a new private atlas; raw pixel comparisons proved the other five cells unchanged. Painting required a 0.97 scale correction; the squat transition required a documented 55-pixel horizontal translation.
+
+Actual staged browser playback reached all frames in all 17 clips. Installed app checks passed Apply/Cancel/reset, persistence, walking and activities, portraits, desktop companion, Free Roam, desktop/mobile and day/night with no JavaScript errors. Review evidence is under `private/assets/outfit-packs/cozy-study/review/`.
+
+The second accessory review also corrected missing closed-eye glasses in Vibe Coding camera and electronics, preserving prior reviewed PNG/WebP versions privately and repeating browser playback.
+
 ## Remaining collection and resume point
 
-Only Original Gouri and Vibe Coding are wearable. Cozy Study, Creative Afternoon, Midnight Debugging, Weekend Studio, Matcha Morning and Classic Mocha have no complete reviewed packs and remain disabled.
+Original Gouri, Vibe Coding and Cozy Study are wearable. Creative Afternoon, Midnight Debugging, Weekend Studio, Matcha Morning and Classic Mocha remain disabled until their complete packs are reviewed.
 
-Process one outfit at a time. The next asset is **Cozy Study / seated.png**, using original seated artwork and full-scene identity reference. Review that anchor before generating its standing poses and walking sheets. Each remaining outfit needs all 13 files and 59 registered cells. Do not regenerate completed Vibe artwork.
+Process one outfit at a time. The next asset is **Creative Afternoon / seated.png**, using original seated artwork and full-scene identity reference: dusty rose cardigan over ivory, beige trousers, loose original curls and gold flower clip, no headphones. Review that anchor before generating its standing poses and walking sheets. Each remaining outfit needs all 13 files and 59 registered cells. Do not regenerate completed Vibe Coding or Cozy Study artwork.
 
 Persistent asset state: `private/assets/outfit-packs/progress.json` and each outfit's `progress.json`. The public reviewed registry is `content/outfit-packs.generated.json`.
 
@@ -44,3 +54,10 @@ Persistent asset state: `private/assets/outfit-packs/progress.json` and each out
 9. Run app regression checks, lint, type checks, tests and build. Commit a validated milestone on develop.
 
 `python scripts/verify-original-character.py` compares all original images against the Downloads reference ZIP. Private inputs, masters and evidence must remain private. The historical Vibe generation-input ZIP was created before anchor approval and is superseded by the current request/progress files; do not use its outdated missing-reference README as current status.
+
+## Local milestones
+
+- `61ce78f`: complete Vibe Coding pack and shared wardrobe integration on develop.
+- Subsequent Cozy Study/accessory correction commit is recorded in local Git history. No upload or deployment is part of this task.
+
+Reviewed replacements require an explicit correction reason at import, archive earlier versions, and require a fresh hash-bound playback/review before `--release --replace-reviewed`. All import/release checks now reject partly opaque image corners. `assemble-outfit-cell.mjs` supports precise correction of one generated atlas cell without altering the other five.

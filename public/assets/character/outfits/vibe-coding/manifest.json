@@ -1,7 +1,7 @@
 {
   "id": "vibe-coding",
   "status": "reviewed",
-  "reviewedAt": "2026-12-06T04:53:04.582Z",
+  "reviewedAt": "2026-12-06T05:23:19.908Z",
   "assets": {
     "seated.webp": {
       "src": "/assets/character/outfits/vibe-coding/seated.webp",
@@ -217,7 +217,7 @@
     },
     "camera.webp": {
       "src": "/assets/character/outfits/vibe-coding/camera.webp",
-      "sha256": "d508718e8bb7d16d246d16b78f6d07659678e000e29b13b3f35d2d2d79e15ea2",
+      "sha256": "9a749a572d535347c067978e44792d9c0f4350bb1d3aaa50104a1701be37517b",
       "width": 1536,
       "height": 1024,
       "transparent": true,
@@ -238,7 +238,7 @@
     },
     "electronics.webp": {
       "src": "/assets/character/outfits/vibe-coding/electronics.webp",
-      "sha256": "6e74b649777ce4099e3b5f93ca3aefd101e34b5ae7ccc722b0864ba7b9fb69d2",
+      "sha256": "ddd6cf568dabf158da7088015f7fb8994f1f6ed0a5a09cb7c2e2bd6157e4cd1c",
       "width": 1536,
       "height": 1024,
       "transparent": true,

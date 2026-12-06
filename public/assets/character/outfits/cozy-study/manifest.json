@@ -1,0 +1,980 @@
+{
+  "id": "cozy-study",
+  "status": "reviewed",
+  "reviewedAt": "2026-12-06T05:24:32.946Z",
+  "assets": {
+    "seated.webp": {
+      "src": "/assets/character/outfits/cozy-study/seated.webp",
+      "sha256": "0579afcdbd8d81cf0f1e7ccf7f110c6d8f4d2561312bc1ed09c29ef120d31e85",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "seated-wave.webp": {
+      "src": "/assets/character/outfits/cozy-study/seated-wave.webp",
+      "sha256": "797970c8e018cb31d0acf18ac7e1e13c91ee0d7a9027ef791f5aab2500fd8086",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "blink.webp": {
+      "src": "/assets/character/outfits/cozy-study/blink.webp",
+      "sha256": "210320108e0629ead39f358d2fa65ac6df29d5f4b91fafd42f268bcd59a0e223",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "reviewedCells": [
+        0
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk.webp": {
+      "src": "/assets/character/outfits/cozy-study/walk.webp",
+      "sha256": "e4b52b668023b8369e41fc5261c33b4973957538058341fd95f05d4eb0251685",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk-front.webp": {
+      "src": "/assets/character/outfits/cozy-study/walk-front.webp",
+      "sha256": "40d97e22175f871d896c931d3859e62eeca0e8be44512203096e7b5ca7204002",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "walk-back.webp": {
+      "src": "/assets/character/outfits/cozy-study/walk-back.webp",
+      "sha256": "fdf1ddd132014ee955cf16d4426a4805409e75bc396324f1cf5239878f7f91a7",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "stand.webp": {
+      "src": "/assets/character/outfits/cozy-study/stand.webp",
+      "sha256": "2924d64ae4077c5fc9a35586db42765018effaa9b3fed21019e56cc7913f957e",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "poses.webp": {
+      "src": "/assets/character/outfits/cozy-study/poses.webp",
+      "sha256": "cf18df1e08c6e90e91544e5e24a7d552b63251ef1bd0435891bc509d0d5b9c02",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "reading.webp": {
+      "src": "/assets/character/outfits/cozy-study/reading.webp",
+      "sha256": "35c55bbfe1fab885b707e14c27bd0b4e220118c1a120e13fb5da911241d1cce7",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "typing.webp": {
+      "src": "/assets/character/outfits/cozy-study/typing.webp",
+      "sha256": "65a3493c413ed8e889a92c37fc43be92eacacd06abe0e6590a1e406fce269801",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "painting.webp": {
+      "src": "/assets/character/outfits/cozy-study/painting.webp",
+      "sha256": "f4fcc3054867b1547c0f120a69ec8d4d28688e043c147a53ed2b16ac9bcb74ea",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "camera.webp": {
+      "src": "/assets/character/outfits/cozy-study/camera.webp",
+      "sha256": "bf0eba0ee333815131a00db1e46bf0f41f55fa8f0e3dbcb8951b1da8713687cb",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    },
+    "electronics.webp": {
+      "src": "/assets/character/outfits/cozy-study/electronics.webp",
+      "sha256": "466d07f120792adbe8d03b15f466b9e29c5031e6cbe2130e82e01c0edb89fc3c",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "reviewedCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "review": {
+        "identity": true,
+        "registration": true,
+        "transparency": true,
+        "playback": true
+      }
+    }
+  },
+  "appearance": {
+    "id": "cozy-study",
+    "name": "Cozy Study",
+    "description": "Lavender knit, cream trousers and a high curly bun.",
+    "top": "knitted-sweater",
+    "topColour": "lavender",
+    "bottom": "relaxed-trousers",
+    "bottomColour": "cream",
+    "hairstyle": "high-messy-curly-bun",
+    "headphones": false,
+    "flower": false,
+    "glasses": true
+  },
+  "clips": {
+    "seated": {
+      "src": "/assets/character/outfits/cozy-study/seated.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 5000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "seated-wave": {
+      "src": "/assets/character/outfits/cozy-study/seated-wave.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 1200
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "blink": {
+      "src": "/assets/character/outfits/cozy-study/blink.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1254,
+          "h": 1254,
+          "ms": 140
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "walk": {
+      "src": "/assets/character/outfits/cozy-study/walk.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      }
+    },
+    "walk-front": {
+      "src": "/assets/character/outfits/cozy-study/walk-front.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "walk-back": {
+      "src": "/assets/character/outfits/cozy-study/walk-back.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 110
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle-front": {
+      "src": "/assets/character/outfits/cozy-study/walk-front.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle-back": {
+      "src": "/assets/character/outfits/cozy-study/walk-back.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1000
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "stand": {
+      "src": "/assets/character/outfits/cozy-study/stand.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 475,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 480,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 500,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.89
+          }
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 550,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.95
+          }
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 590,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.98
+          }
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 600,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.97
+          }
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "sit": {
+      "src": "/assets/character/outfits/cozy-study/stand.webp",
+      "frames": [
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 600,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.97
+          }
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 590,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.98
+          }
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 550,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.95
+          }
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 500,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.89
+          }
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 480,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 140,
+          "worldHeight": 475,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.9
+          }
+        }
+      ],
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "idle": {
+      "src": "/assets/character/outfits/cozy-study/poses.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 1500
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "read": {
+      "src": "/assets/character/outfits/cozy-study/reading.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 220
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    },
+    "type": {
+      "src": "/assets/character/outfits/cozy-study/typing.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 150
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.985
+      }
+    },
+    "paint": {
+      "src": "/assets/character/outfits/cozy-study/painting.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      }
+    },
+    "camera": {
+      "src": "/assets/character/outfits/cozy-study/camera.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 170
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.97
+      }
+    },
+    "electronics": {
+      "src": "/assets/character/outfits/cozy-study/electronics.webp",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 190
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.97
+      }
+    },
+    "wave": {
+      "src": "/assets/character/outfits/cozy-study/poses.webp",
+      "frames": [
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "ms": 1500
+        }
+      ],
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      }
+    }
+  },
+  "coverage": {
+    "registeredClipKeys": 17,
+    "uniqueRegisteredCells": 59,
+    "additionalCodingCells": 0
+  }
+}
