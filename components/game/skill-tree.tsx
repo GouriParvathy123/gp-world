@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import {skills,projects,experience} from '@/content/portfolio';
 import {useGame} from './game-state';
-import PixelIcon from './pixel-icon';
+import PixelIcon from './os-icon';
 const evidence=[
  {title:'Languages',text:'Python is used in device simulations and specification-driven generation. Kotlin is supported by the Android BLE project. Java, C and SQL are listed skills.'},
  {title:'Connected systems',text:'BLE advertising, pairing and commissioning in the R&D internship; MQTT in the Software Engineer role; ESP32 and sensors in academic projects.'},
