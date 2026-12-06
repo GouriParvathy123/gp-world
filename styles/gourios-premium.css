@@ -16,3 +16,5 @@
 .gourios-v4 .wardrobe-preview-name{font:600 15px var(--sans)}
 .gourios-v4 .wardrobe-dressing-room .wardrobe-apply .game-text-link{color:#e5e6ad}
 .gourios-v4 .wardrobe-search{display:block;color:#e6ceb0;font-size:12px;margin:0 0 6px}.gourios-v4 .wardrobe-search input{margin-top:4px;border-radius:10px;background:#2d1e15;border-color:#8d6748;color:#fff0d7}
+/* Shared window and icon refinements */
+.gourios-v4 .os-window-bar{flex-direction:row-reverse;justify-content:flex-end}.gourios-v4 .os-window-grip{flex:1}.gourios-v4 .os-window-buttons{flex-direction:row-reverse;padding-left:12px}.gourios-v4 .os-window-buttons>button svg{opacity:0}.gourios-v4 .os-window-buttons:hover>button svg,.gourios-v4 .os-window-buttons>button:focus-visible svg{opacity:1}.gourios-v4 .desktop-icon-picture .pixel-icon{width:30px;height:30px}.gourios-v4 .desktop-icon-picture{width:64px;height:64px}.gourios-v4 .os-window-grip>.pixel-icon{width:20px;height:20px}.gourios-v4 .os-taskbar{scrollbar-width:none}.gourios-v4 .os-dock-pinned::-webkit-scrollbar{display:none}

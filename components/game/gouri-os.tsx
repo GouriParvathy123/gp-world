@@ -9,7 +9,7 @@ import {useTheme} from '../theme';
 import {useDesktop} from './desktop-state';
 import {OSActions} from './os-actions';
 import {AvatarPortrait,PixelCat} from '../shell';
-import PixelIcon from './pixel-icon';
+import PixelIcon from './os-icon';
 import Wallpaper from './wallpaper';
 import DesktopIcons from './desktop-icons';
 import DesktopWidgets,{DesktopClock} from './desktop-widgets';

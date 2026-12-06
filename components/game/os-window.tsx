@@ -4,7 +4,7 @@ import {X,Minus,Maximize2,Minimize2,MoreHorizontal} from 'lucide-react';
 import {constrainBounds,displayBounds,type Area,type Bounds,type OSWindow,type WindowMode} from '@/lib/os-window-manager';
 import {LabActivity} from '../playground/activity';
 import AppContent from './app-content';
-import PixelIcon from './pixel-icon';
+import PixelIcon from './os-icon';
 const Content=memo(AppContent);
 const apply=(node:HTMLElement,r:Bounds)=>{node.style.setProperty('--window-x',r.x+'px');node.style.setProperty('--window-y',r.y+'px');node.style.setProperty('--window-w',r.width+'px');node.style.setProperty('--window-h',r.height+'px');};
 export default function ManagedWindow({win,area,focused,active,stack,focus,close,minimise,setMode,setBounds,onPreview}:{win:OSWindow;area:Area;focused:boolean;active:boolean;stack:number;focus:()=>void;close:()=>void;minimise:()=>void;setMode:(mode:WindowMode)=>void;setBounds:(bounds:Bounds)=>void;onPreview:(mode:WindowMode|null)=>void}){const ref=useRef<HTMLElement>(null),drag=useRef<{id:number;kind:'move'|'resize';x:number;y:number;start:Bounds;current:Bounds;preview:WindowMode|null}|null>(null),bounds=displayBounds(win,area),compact=area.width<768||area.height<440;
