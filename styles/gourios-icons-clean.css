@@ -1,0 +1,15 @@
+﻿/* Illustrated app artwork already contains its complete squircle. */
+.gourios-v4 .os-app-icon.has-illustration,
+.gourios-v4 .desktop-icon-picture:has(>.os-app-icon.has-illustration),
+.gourios-v4 .dock-icon:has(>.os-app-icon.has-illustration),
+.gourios-v4 .os-start:has(>.os-app-icon.has-illustration){
+ background:transparent;border:0;box-shadow:none;padding:0;
+}
+.gourios-v4 .desktop-icon:has(.os-app-icon.has-illustration):is(:hover,.selected){background:transparent;border-color:transparent;box-shadow:none}
+.gourios-v4 .os-app-icon.has-illustration::before,.gourios-v4 .os-app-icon.has-illustration::after,
+.gourios-v4 .desktop-icon-picture:has(>.os-app-icon.has-illustration)::before,.gourios-v4 .desktop-icon-picture:has(>.os-app-icon.has-illustration)::after{content:none}
+.gourios-v4 .os-app-icon.has-illustration>img{width:125%;height:125%;max-width:none;object-fit:contain;place-self:center}
+.gourios-v4 .dock-icon:has(>.os-app-icon.has-illustration)[aria-pressed=true]{outline:none}
+.gourios-v4 .dock-icon.running:has(>.os-app-icon.has-illustration)::after{content:'';position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#f6e5bd}
+.gourios-v4 .dock-icon.running[aria-pressed=true]:has(>.os-app-icon.has-illustration)::after{background:#d7e79a;box-shadow:0 0 4px #d7e79a}
+.gourios-v4 :is(.desktop-icon,.dock-icon,.os-start):has(.os-app-icon.has-illustration):focus-visible{outline:2px solid #efdb9b;outline-offset:3px}
