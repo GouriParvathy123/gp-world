@@ -8,8 +8,9 @@ import {resolveAppearanceClips,outfitId} from '@/content/appearance';
 import {type ZoneId} from '@/content/world';
 import {useGame} from '../game/game-state';
 import {useTheme} from '../theme';
+import {nextCardSide,type CardSide} from '@/lib/world-card-placement';
 
-type Props={onInteract:(id:ZoneId)=>void;onAmbientInteract:(kind:'cat'|'lamp')=>void;onNear:(id:ZoneId|null)=>void;hovered:ZoneId|null;onHover:(id:ZoneId|null)=>void;onReady:()=>void;onFailure:()=>void;visible:boolean};
+type Props={onCardSide:(side:CardSide)=>void;onInteract:(id:ZoneId)=>void;onAmbientInteract:(kind:'cat'|'lamp')=>void;onNear:(id:ZoneId|null)=>void;hovered:ZoneId|null;onHover:(id:ZoneId|null)=>void;onReady:()=>void;onFailure:()=>void;visible:boolean};
 type SpritePair={day:Sprite;night:Sprite;layer:typeof manifest.layers[number]};
 
 export default function IllustratedScene(props:Props){
@@ -36,9 +37,10 @@ export default function IllustratedScene(props:Props){
       if(disposed){app.destroy(true,{children:true});return;}
       element.appendChild(app.canvas);app.canvas.setAttribute('aria-label','Illustrated GP WORLD studio. Use the room map for accessible object interactions.');
       app.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();if(!disposed)live.current.props.onFailure();});
-      const paths=[...new Set([...manifest.layers.flatMap(l=>[l.day,l.night]),...Object.values(characterClips).map(c=>c.src),...(manifest.door?[manifest.door.src]:[])])];
+      const exterior='/assets/world/studio-exterior.webp';
+      const paths=[...new Set([exterior,...manifest.layers.flatMap(l=>[l.day,l.night]),...Object.values(characterClips).map(c=>c.src),...(manifest.door?[manifest.door.src]:[])])];
       const initialNight=live.current.theme.theme==='dark';
-      const critical=[...new Set([...manifest.layers.map(l=>initialNight?l.night:l.day),characterClips.seated!.src,...(manifest.door?[manifest.door.src]:[])])];
+      const critical=[...new Set([exterior,...manifest.layers.map(l=>initialNight?l.night:l.day),characterClips.seated!.src,...(manifest.door?[manifest.door.src]:[])])];
       const load=async(path:string)=>{const texture=await Assets.load<Texture>(path);if(!disposed)textures.set(path,texture);};
       await Promise.all(critical.map(load));
       if(disposed){app.destroy(true,{children:true});return;}
@@ -77,7 +79,7 @@ export default function IllustratedScene(props:Props){
       const intro=new Container();app.stage.addChild(intro);
       let doorPanel:Container|null=null,doorHandle:Sprite|null=null;const entranceLight=new Graphics();
       if(manifest.door){const d=manifest.door,panel=d.panel;
-        const wall=new Container(),wallArt=new Sprite(getTexture(initialNight?manifest.layers[0].night:manifest.layers[0].day));
+        const wall=new Container(),wallArt=new Sprite(getTexture(exterior));
         wallArt.position.set(-1280,-270);wallArt.width=3600;wallArt.height=2025;
         const wallMask=new Graphics().rect(-4000,-2000,9000,6000).fill(0xffffff).rect(panel.x,panel.y,panel.w,panel.h).cut();wall.addChild(wallArt,wallMask);wall.mask=wallMask;
         const frameGroup=new Container(),frame=new Sprite(getTexture(d.src));
@@ -93,7 +95,7 @@ export default function IllustratedScene(props:Props){
       const pointer=(e:PointerEvent)=>{const {props:p}=live.current;if(intro.visible){p.onHover(null);return;}const point=screenToWorld(e.clientX,e.clientY),r=app!.canvas.getBoundingClientRect(),b=avatar.getBounds();if(b.rectangle.contains(e.clientX-r.left,e.clientY-r.top)){p.onHover('avatar');return;}let closest:ZoneId|null=null;let distance=135;for(const z of manifest.zones){const d=Math.hypot(z.target.x-point.x,z.target.y-point.y);if(d<distance){distance=d;closest=z.id;}}p.onHover(closest);};
       const click=(e:MouseEvent)=>{if(e.button!==0||intro.visible)return;const {game:g,props:p}=live.current;const point=screenToWorld(e.clientX,e.clientY),rect=app!.canvas.getBoundingClientRect(),bounds=avatar.getBounds(),sx=e.clientX-rect.left,sy=e.clientY-rect.top;if(sx>=bounds.minX&&sx<=bounds.maxX&&sy>=bounds.minY&&sy<=bounds.maxY){p.onInteract('avatar');return;}if(Math.hypot(point.x-1020,point.y-900)<55){p.onAmbientInteract('cat');return;}if(Math.hypot(point.x-1284,point.y-812)<43){lampOn=!lampOn;p.onAmbientInteract('lamp');return;}const hit=manifest.zones.find(z=>Math.hypot(z.target.x-point.x,z.target.y-point.y)<z.radius);if(g.mode==='story'){if(hit)p.onInteract(hit.id);return;}if(hit&&Math.hypot(position.x-hit.point.x,position.y-hit.point.y)<hit.radius+90){p.onInteract(hit.id);return;}const target=hit?hit.point:point;if(canStand(target,manifest)){path=findSpritePath(position,target,manifest);destination=path.shift()??null;pending=hit?.id??null;}};
       app.canvas.addEventListener('pointermove',pointer);app.canvas.addEventListener('click',click);app.canvas.addEventListener('pointerleave',()=>live.current.props.onHover(null));
-      let lastFrame=-1;
+      let lastFrame=-1,cardSide:CardSide='left',lastCenter:number|null=null,lastSample=0,velocity=0,cardInitialized=false;
       function tick(){if(!app||disposed)return;if(document.hidden||!live.current.props.visible){app.stop();return;}void changeOutfit();const {game:g,theme:t,props:p}=live.current;const delta=Math.min(app.ticker.deltaMS,60)/1000;elapsed+=delta;
         const changed=lastFrame!==g.progress.current||lastAction!==g.mode;if(g.reduced&&!changed&&g.mode==='story'&&Math.abs(light-(t.theme==='dark'?1:0))<.01){app.stop();return;}
         lastFrame=g.progress.current;lastAction=g.mode;
@@ -119,8 +121,8 @@ export default function IllustratedScene(props:Props){
         camera.y=Math.max(Math.min(540,halfHeight),Math.min(Math.max(540,1080-halfHeight),camera.y));
         world.scale.set(scale);world.position.set(app.screen.width/2-camera.x*scale,app.screen.height*.5-camera.y*scale);
         const entering=Math.max(0,Math.min(1,g.progress.current/.09));
-        intro.visible=Boolean(manifest.door)&&g.mode==='story'&&!g.reduced&&entering<1;
-        if(intro.visible&&manifest.door&&doorPanel){const k=entering*entering*(3-2*entering),s=app.screen.height/manifest.door.height*(1+k*.4);intro.scale.set(s);intro.position.set(app.screen.width/2-manifest.door.width*s/2,app.screen.height/2-manifest.door.height*s/2);intro.alpha=1-Math.max(0,(entering-.65)/.35);intro.tint=t.theme==='dark'?0xb6a58f:0xffffff;doorPanel.scale.x=Math.max(.025,Math.cos(k*Math.PI*.49));doorPanel.skew.y=k*.12;if(doorHandle)doorHandle.rotation=Math.sin(Math.min(1,entering/.22)*Math.PI)*.18;entranceLight.alpha=Math.sin(k*Math.PI*.8);}
+        intro.visible=Boolean(manifest.door)&&g.mode==='story'&&entering<1;
+        if(intro.visible&&manifest.door&&doorPanel){const k=g.reduced?0:entering*entering*(3-2*entering),s=app.screen.height/manifest.door.height*(1+k*.4);intro.scale.set(s);intro.position.set(app.screen.width/2-manifest.door.width*s/2,app.screen.height/2-manifest.door.height*s/2);intro.alpha=1-Math.max(0,(entering-.65)/.35);intro.tint=t.theme==='dark'?0xb6a58f:0xffffff;doorPanel.scale.x=Math.max(.025,Math.cos(k*Math.PI*.49));doorPanel.skew.y=k*.12;if(doorHandle)doorHandle.rotation=Math.sin(Math.min(1,entering/.22)*Math.PI)*.18;entranceLight.alpha=Math.sin(k*Math.PI*.8);}
         light=g.reduced?(t.theme==='dark'?1:0):light+((t.theme==='dark'?1:0)-light)*Math.min(1,delta*4);
         for(const {day,night,layer}of pairs){const reveal=g.reduced||g.mode==='roam'||layer.id==='architecture'?1:Math.max(0,Math.min(1,(g.progress.current-.012)/.065));day.alpha=reveal;night.alpha=light*reveal;const shift=g.reduced?0:(camera.x-960)*layer.parallax;const sway=g.reduced?0:layer.ambient==='plant'?Math.sin(elapsed*.55)*2.8:0;for(const s of [day,night]){s.x=layer.x+shift+sway;s.y=layer.y+(1-reveal)*35+(layer.ambient==='cat'&&!g.reduced?Math.sin(elapsed*1.4)*1.4:0);if(layer.day===layer.night)s.tint=t.theme==='dark'?0xd5c3ac:0xffffff;}}
         const pose=storyPose(animationsReady?g.progress.current:0,manifest,storyPaths),greeting=animationsReady&&!characterClips.coding&&!g.reduced&&pose.action==='seated'&&(g.chapter===1||g.chapter===9)&&elapsed%4<1.2;
@@ -153,7 +155,7 @@ export default function IllustratedScene(props:Props){
         }
         if(g.discoveries.length>lastDiscoveries)discoveryAt=elapsed;lastDiscoveries=g.discoveries.length;
         highlights.clear();if(!g.reduced&&elapsed-discoveryAt<1.8){const age=elapsed-discoveryAt;for(let i=0;i<9;i++){const a=i*Math.PI*2/9;highlights.circle(avatar.x+Math.cos(a)*age*65,avatar.y-120+Math.sin(a)*age*45-age*45,2.3).fill({color:0xffda8f,alpha:Math.max(0,1-age/1.8)});}}if(g.guide||p.hovered)for(const z of manifest.zones)if(g.guide||p.hovered===z.id){highlights.ellipse(z.target.x,z.target.y,38,16).stroke({color:0xf7d69b,width:2,alpha:.5}).circle(z.point.x,z.point.y,14).fill({color:0xf5ecd9,alpha:.85}).circle(z.point.x,z.point.y,7).fill({color:0x637b61});}
-        const avatarBounds=avatar.getBounds();app.canvas.dataset.characterBounds=JSON.stringify({left:avatarBounds.minX,top:avatarBounds.minY,right:avatarBounds.maxX,bottom:avatarBounds.maxY});app.canvas.dataset.sceneSize=JSON.stringify({width:app.screen.width,height:app.screen.height});app.canvas.dataset.lampOn=String(lampOn);app.canvas.dataset.characterX=String(avatar.x);app.canvas.dataset.characterY=String(avatar.y);app.canvas.dataset.characterAction=action;app.canvas.dataset.characterSrc=sampled?.clip.src??'';app.canvas.dataset.characterDirection=spriteDirection;app.canvas.dataset.spriteFrame=sampled?`${sampled.frame.x},${sampled.frame.y}`:'';app.canvas.dataset.storyProgress=String(g.progress.current);app.canvas.dataset.cameraX=String(camera.x);app.canvas.dataset.doorOpen=String(entering);app.canvas.dataset.firstFrameMs ||= performance.now().toFixed(1);app.canvas.dataset.renderer=animationsReady?'illustrated-2d':'illustrated-preview';
+        const avatarBounds=avatar.getBounds();const now=performance.now(),center=(avatarBounds.minX+avatarBounds.maxX)/2,dt=(now-lastSample)/1000;if(lastCenter!==null&&dt>0&&dt<.2){const instant=(center-lastCenter)/dt;velocity=velocity*.6+instant*.4;}else velocity=0;lastCenter=center;lastSample=now;if(avatar.visible&&!intro.visible){const next=nextCardSide(cardSide,center,app.screen.width,velocity);if(next!==cardSide||!cardInitialized){cardSide=next;cardInitialized=true;p.onCardSide(next);}}app.canvas.dataset.cardSide=cardSide;app.canvas.dataset.characterBounds=JSON.stringify({left:avatarBounds.minX,top:avatarBounds.minY,right:avatarBounds.maxX,bottom:avatarBounds.maxY});app.canvas.dataset.sceneSize=JSON.stringify({width:app.screen.width,height:app.screen.height});app.canvas.dataset.lampOn=String(lampOn);app.canvas.dataset.characterX=String(avatar.x);app.canvas.dataset.characterY=String(avatar.y);app.canvas.dataset.characterAction=action;app.canvas.dataset.characterSrc=sampled?.clip.src??'';app.canvas.dataset.characterDirection=spriteDirection;app.canvas.dataset.spriteFrame=sampled?`${sampled.frame.x},${sampled.frame.y}`:'';app.canvas.dataset.storyProgress=String(g.progress.current);app.canvas.dataset.cameraX=String(camera.x);app.canvas.dataset.doorOpen=String(entering);app.canvas.dataset.firstFrameMs ||= performance.now().toFixed(1);app.canvas.dataset.renderer=animationsReady?'illustrated-2d':'illustrated-preview';
       }
       app.ticker.maxFPS=30;app.ticker.add(tick);app.start();ready=true;
       const wake=()=>{if(!app||disposed)return;if(document.hidden||!live.current.props.visible){app.stop();keys.clear();}else{lastFrame=-1;app.start();}};

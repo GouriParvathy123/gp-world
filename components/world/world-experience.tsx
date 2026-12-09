@@ -8,6 +8,7 @@ import {useGame,type AppName} from '../game/game-state';
 import {AvatarPortrait} from '../shell';
 import PixelIcon from '../game/pixel-icon';
 import {useStoryScroll} from './use-story-scroll';
+import type {CardSide} from '@/lib/world-card-placement';
 const Scene=dynamic(()=>import('./illustrated-scene'),{ssr:false,loading:()=><div className="world-loading"><AvatarPortrait size="large"/><p>Letting the light in…</p></div>});
 const chapterIcons=[Home,UserRound,GraduationCap,BriefcaseBusiness,Cpu,Lightbulb,FlaskConical,Palette,Trophy,Heart];
 const zoneApps:Record<ZoneId,AppName>={avatar:'Profile',computer:'Career',electronics:'Playground',library:'Knowledge',achievements:'Achievements',art:'Gallery',camera:'Gallery',dance:'Gallery'};
@@ -16,6 +17,10 @@ function StoryExtras({chapter}:{chapter:number}){const game=useGame(),[selected,
 export default function WorldExperience(){
  const game=useGame(),root=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null),mapTrigger=useRef<HTMLButtonElement>(null);
  const [supported,setSupported]=useState<boolean|null>(null),[ready,setReady]=useState(false),[hovered,setHovered]=useState<ZoneId|null>(null),[near,setNear]=useState<ZoneId|null>(null),[visible,setVisible]=useState(true),[trackerOpen,setTrackerOpen]=useState(false);
+ const [cardSide,setCardSide]=useState<CardSide>('left'),[cardFading,setCardFading]=useState(false);
+ const sideRef=useRef<CardSide>('left'),sideTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const changeCardSide=useCallback((next:CardSide)=>{if(sideRef.current===next)return;sideRef.current=next;if(sideTimer.current)clearTimeout(sideTimer.current);if(game.reduced){setCardSide(next);setCardFading(false);return;}setCardFading(true);sideTimer.current=setTimeout(()=>{setCardSide(sideRef.current);setCardFading(false);sideTimer.current=null;},100);},[game.reduced]);
+ useEffect(()=>()=>{if(sideTimer.current)clearTimeout(sideTimer.current);},[]);
  const {mapOpen,setMapOpen,progress,setChapter,setMode,touch,discover,playSound,openOS,setGalleryView,gesture}=game;
  useEffect(()=>{const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2');setSupported(Boolean(gl)&&!new URLSearchParams(location.search).has('studio-fallback'));gl?.getExtension('WEBGL_lose_context')?.loseContext();const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.01});if(stage.current)observer.observe(stage.current);return()=>observer.disconnect();},[]);
  useEffect(()=>{if(mapOpen)history.replaceState({...history.state,gpWorldStory:{version:4,progress:progress.current}},'');},[mapOpen,progress]);
@@ -25,9 +30,9 @@ export default function WorldExperience(){
  function jump(index:number){setMode('story');requestAnimationFrame(()=>{const section=document.getElementById(`chapter-${index}`),header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));if(section)window.scrollTo({top:section.getBoundingClientRect().top+scrollY-header,behavior:game.reduced?'instant':'smooth'});});}
  const nearZone=zones.find(z=>z.id===near);
  function more(index:number){if(index===5)openOS('Skills');else if(index===6)openOS('Playground','ble');else if(index===9)openOS('Connect');else interact(chapters[index].zone);}
- return <div ref={root} className={`world-experience v4-world ${game.mode==='roam'?'is-roaming':''} ${game.reduced?'is-reduced':''}`} data-chapter={game.chapter}>
+ return <div ref={root} className={`world-experience v4-world ${game.mode==='roam'?'is-roaming':''} ${game.reduced?'is-reduced':''}`} data-chapter={game.chapter} data-card-side={cardSide} data-card-fading={cardFading}>
   <div ref={stage} className="world-stage" aria-label="GP WORLD interactive studio"><div className="world-scenery"/>
-   {supported===true?<Scene onInteract={interact} onAmbientInteract={kind=>{if(kind==='cat'){game.award('secret');playSound('achievement');}else openOS('Music');}} onNear={setNear} hovered={hovered} onHover={setHovered} onReady={()=>setReady(true)} onFailure={()=>{setSupported(false);setMode('story');setReady(false);}} visible={visible&&!game.os&&!game.inventory}/>:supported===false?<div className="world-fallback"><span className="game-eyebrow">THE READABLE WORLD</span><h2>One story.<br/>Another way to explore.</h2><p>Every chapter and application remains available. Scroll, choose a chapter or open GouriOS.</p><button className="game-button" onClick={()=>openOS()}>Open GouriOS</button></div>:<div className="world-loading"><AvatarPortrait size="large"/><p>Opening a little world…</p></div>}
+   {supported===true?<Scene onCardSide={changeCardSide} onInteract={interact} onAmbientInteract={kind=>{if(kind==='cat'){game.award('secret');playSound('achievement');}else openOS('Music');}} onNear={setNear} hovered={hovered} onHover={setHovered} onReady={()=>setReady(true)} onFailure={()=>{setSupported(false);setMode('story');setReady(false);}} visible={visible&&!game.os&&!game.inventory}/>:supported===false?<div className="world-fallback"><span className="game-eyebrow">THE READABLE WORLD</span><h2>One story.<br/>Another way to explore.</h2><p>Every chapter and application remains available. Scroll, choose a chapter or open GouriOS.</p><button className="game-button" onClick={()=>openOS()}>Open GouriOS</button></div>:<div className="world-loading"><AvatarPortrait size="large"/><p>Opening a little world…</p></div>}
    <div className="world-vignette"/>
    <div className="player-card pixel-panel"><AvatarPortrait/><div><strong>Gouri Parvathy</strong><span>Software Engineer</span><small><i aria-hidden="true">♥ ♥ ♥</i></small></div></div>
    <div className="world-top-right"><div className="mode-switch pixel-panel" aria-label="World experience mode"><button aria-pressed={game.mode==='story'} onClick={()=>setMode('story')}><BookOpen size={14}/>Story</button><button aria-pressed={game.mode==='roam'} disabled={!ready||supported!==true} onClick={()=>setMode('roam')}><Compass size={14}/>Free Roam</button></div></div>

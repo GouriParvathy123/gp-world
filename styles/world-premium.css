@@ -20,3 +20,14 @@ body:has(.v4-world) .game-header nav [aria-current=page]{background:linear-gradi
 @media(max-width:767px){.v4-world .world-tool-row>button:nth-child(2),.v4-world .world-tool-row>button:last-child{display:flex}.v4-world .world-tool-row{flex-wrap:wrap}.v4-world .world-tool-row>button{flex:0 0 auto}.v4-world .world-tool-row>button:nth-child(2){width:auto;justify-content:center}}
 .v4-world .story-chapter .story-dialogue{display:flex;flex-direction:column;overflow:hidden}.v4-world .story-dialogue .dialogue-copy{overflow:auto;min-height:0}.v4-world .chapter-card-navigation{flex:none}
 @media(max-width:767px){.v4-world .story-chapter .story-dialogue,.v4-world .chapter-2 .story-dialogue,.v4-world .chapter-4 .story-dialogue,.v4-world .chapter-6 .story-dialogue{bottom:59px}}
+/* Card moves only after a short fade; mobile/tablet use the existing full-width pane. */
+@media(min-width:901px){
+ .v4-world[data-card-side=right] .story-chapter .story-dialogue{left:auto;right:28px}
+ .v4-world[data-card-side=left] .story-chapter .story-dialogue{left:28px;right:auto}
+ .v4-world[data-card-side=right] .roam-dialogue{left:auto;right:28px}
+ .v4-world[data-card-side=left] .roam-dialogue{left:28px;right:auto}
+ .v4-world .story-dialogue,.v4-world .roam-dialogue{transition:opacity 100ms ease}
+ .v4-world[data-card-fading=true] .story-dialogue,.v4-world[data-card-fading=true] .roam-dialogue{opacity:0;pointer-events:none}
+}
+@media(min-width:1700px){.v4-world[data-card-side=right] .story-chapter .story-dialogue,.v4-world[data-card-side=right] .roam-dialogue{right:40px}.v4-world[data-card-side=left] .story-chapter .story-dialogue,.v4-world[data-card-side=left] .roam-dialogue{left:40px}}
+@media(prefers-reduced-motion:reduce){.v4-world .story-dialogue,.v4-world .roam-dialogue{transition:none}}
