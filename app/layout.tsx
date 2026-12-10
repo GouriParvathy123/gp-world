@@ -15,6 +15,7 @@ import '@/styles/wardrobe-atelier.css';
 import '@/styles/profile-studio.css';
 import '@/styles/world-premium.css';
 import '@/styles/gourios-icons-clean.css';
+import '@/styles/career-premium.css';
 import { Shell } from '@/components/shell';
 import { profile } from '@/content/portfolio';
 import { isPublic, siteUrl } from '@/lib/site';
