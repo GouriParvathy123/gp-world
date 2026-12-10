@@ -1,7 +1,7 @@
 export type ZoneId = 'avatar' | 'computer' | 'electronics' | 'library' | 'achievements' | 'art' | 'camera' | 'dance';
 export const zones: { id: ZoneId; label: string; icon: string; collectible: string; position: [number, number, number]; description: string }[] = [
   { id:'avatar',label:'Meet Gouri',icon:'♡',collectible:'A little curiosity',position:[-.8,0,1.7],description:'Software engineer, creative explorer and the person behind this world.' },
-  { id:'computer',label:'GouriOS',icon:'⌘',collectible:'The first line of code',position:[0,0,-1.8],description:'Open the virtual computer: career, projects, terminal and more.' },
+  { id:'computer',label:'GPOS',icon:'⌘',collectible:'The first line of code',position:[0,0,-1.8],description:'Open the virtual computer: career, projects, terminal and more.' },
   { id:'electronics',label:'Engineering workbench',icon:'⌁',collectible:'A connected circuit',position:[-3.8,0,.15],description:'Bluetooth, virtual devices, sensors and signals. Try the Playground.' },
   { id:'library',label:'Knowledge library',icon:'▤',collectible:'An unfinished notebook',position:[-4,0,-2.35],description:'VIT, electronics and communication, courses and a continuing learning journey.' },
   { id:'achievements',label:'Achievement shelf',icon:'☆',collectible:'A small golden star',position:[1,0,-2.8],description:'Verified academic, coding, dance and leadership accomplishments.' },
@@ -269,5 +269,5 @@ export const chapters:Chapter[]=[
     "fov": 40
   }
 ];
-export const primaryNavigation=[{href:"/",label:"World",icon:"World"},{href:"/gourios",label:"GouriOS",icon:"Career"}];
+export const primaryNavigation=[{href:"/",label:"World",icon:"World"},{href:"/gourios",label:"GPOS",icon:"Career"}];
 export const characterSpecification = {source:'/assets/character/seated.webp',available:true,palette:{skin:'#d9a078',hair:'#2d1c17',sweater:'#ede0c5',trousers:'#66704a',shoes:'#eee7d7',headphones:'#ccb091',flower:'#e8bd64'},notes:'Reference-guided illustrated sprites. Original supplied PNG remains the identity authority. No procedural 3D character is used in the active studio. Animation metadata lives in content/illustrated-world.ts.'};

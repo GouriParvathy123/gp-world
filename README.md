@@ -1,6 +1,6 @@
 # GP_WORLD — One World, One Story
 
-A local illustrated engineering portfolio for Gouri Parvathy P. R. Two experiences share the same factual content, artwork, audio and discoveries: **World** tells the story; **GouriOS** provides the detailed portfolio and interactive applications.
+A local illustrated engineering portfolio for Gouri Parvathy P. R. Two experiences share the same factual content, artwork, audio and discoveries: **World** tells the story; **GPOS** provides the detailed portfolio and interactive applications.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Tests use installed Chrome with one worker. Set `TEST_BASE_URL` to test the loca
 
 - **World:** ten chapters, 00–09, with reversible scroll choreography, chapter navigation, compact project and skill previews, a small BLE demonstration and the closing invitation. The approved character has a smaller uniform world scale. Phones and portrait tablets have a scene above the dialogue. The room map provides buttons for all eight object interactions.
 - **Free Roam:** WASD, arrow keys, touch arrows or floor pathfinding. E opens a nearby object. Escape returns to the paused story position. Inputs and dialogs do not move the character.
-- **GouriOS:** 13 core apps: Profile, Career, Projects, Skills, Knowledge, Achievements, Playground, Gallery, Terminal, Music, Connect, Resume and Settings. Help, Credits and Notifications are utilities. Multiple windows drag, resize, minimise, restore, maximise, snap, focus and close. Smaller screens show one active app with a scrollable launcher.
+- **GPOS:** 13 core apps: Profile, Career, Projects, Skills, Knowledge, Achievements, Playground, Gallery, Terminal, Music, Connect, Resume and Settings. Help, Credits and Notifications are utilities. Multiple windows drag, resize, minimise, restore, maximise, snap, focus and close. Smaller screens show one active app with a scrollable launcher.
 - **Start:** search app names and keywords, pinned apps, all apps and recent apps. Desktop icons support dragging, keyboard reordering and context menus. Window grips support arrow keys; Alt+Shift+arrows snap/maximise/restore; Alt+F4 closes the active app.
 - **Playground:** BLE/GATT, MQTT, signal generation, virtual device telemetry, a circuit puzzle and local keyword retrieval. These are synthetic educational models, without hardware, employer systems, external brokers or paid APIs. Opened experiments preserve their state; inactive clocks and queued MQTT delivery pause.
 - **Personalisation:** four wallpapers, World-following theme, static atmosphere, intensity, accents, icon sizes/layout, six optional widgets, a local note and an optional companion using approved artwork. Only the clock widget is initially enabled. Core apps and wallpapers are always available; discovery rewards only add optional cosmetics.
@@ -47,7 +47,7 @@ Tests use installed Chrome with one worker. Set `TEST_BASE_URL` to test the loca
 | `components/game/desktop-state.tsx`, `game-state.tsx` | Validated versioned preferences; shared audio, visitor and accessibility state |
 | `components/playground/` | Six independent experiments and visibility/activity controls |
 | `lib/audio-engine.ts` | Original soundscapes, procedural rain and analyser |
-| `styles/gp-world-4.css` | Final responsive World and GouriOS presentation |
+| `styles/gp-world-4.css` | Final responsive World and GPOS presentation |
 
 Next.js, React, strict TypeScript, PixiJS, native dialogs, local fonts, Playwright and axe remain the foundation. No new framework or dependency was introduced for v4. Existing Three.js dependencies and old sources are retained for compatibility; the main World remains 2D.
 

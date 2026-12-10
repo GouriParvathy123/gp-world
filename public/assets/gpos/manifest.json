@@ -1,0 +1,128 @@
+[
+  {
+    "file": "public/assets/gpos/knowledge-header.webp",
+    "purpose": "Knowledge header",
+    "prompt": "Warm dimensional illustrated books, globe, brass lamp and trailing plants; transparent background; no text.",
+    "source": "Built-in image generation",
+    "master": "private/assets/gpos/knowledge-header.png",
+    "dimensions": "2172x724",
+    "runtimeDimensions": "1100x367"
+  },
+  {
+    "file": "public/assets/gpos/skills-header.webp",
+    "purpose": "Skills header",
+    "prompt": "Warm dimensional illustrated laptop with abstract code symbol, books, coffee, lamp and foliage; transparent background; no text.",
+    "source": "Built-in image generation",
+    "master": "private/assets/gpos/skills-header.png",
+    "dimensions": "2172x724",
+    "runtimeDimensions": "1100x367"
+  },
+  {
+    "file": "public/assets/gpos/achievements-header.webp",
+    "purpose": "Achievements header",
+    "prompt": "Warm dimensional illustrated gold trophy, books, leafy branches and glowing star; transparent background; no text.",
+    "source": "Built-in image generation",
+    "master": "private/assets/gpos/achievements-header.png",
+    "dimensions": "2172x724",
+    "runtimeDimensions": "1100x367"
+  },
+  {
+    "file": "public/assets/gpos/objects/graduation.webp",
+    "master": "private/assets/gpos/objects/graduation.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of graduation, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/school-books.webp",
+    "master": "private/assets/gpos/objects/school-books.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of school-books, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/ai-laptop.webp",
+    "master": "private/assets/gpos/objects/ai-laptop.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of ai-laptop, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/notebook.webp",
+    "master": "private/assets/gpos/objects/notebook.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of notebook, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/ai-concept.webp",
+    "master": "private/assets/gpos/objects/ai-concept.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of ai-concept, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/chip.webp",
+    "master": "private/assets/gpos/objects/chip.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of chip, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/medal-java.webp",
+    "master": "private/assets/gpos/objects/medal-java.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of medal-java, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/medal-python.webp",
+    "master": "private/assets/gpos/objects/medal-python.png",
+    "dimensions": "1312x1199",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of medal-python, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x366"
+  },
+  {
+    "file": "public/assets/gpos/objects/dance.webp",
+    "master": "private/assets/gpos/objects/dance.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of dance, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/teamwork.webp",
+    "master": "private/assets/gpos/objects/teamwork.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of teamwork, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  },
+  {
+    "file": "public/assets/gpos/objects/mountain.webp",
+    "master": "private/assets/gpos/objects/mountain.png",
+    "dimensions": "1536x1024",
+    "purpose": "Illustrated learning or achievement card",
+    "prompt": "Isolated warm dimensional illustration of mountain, antique gold, mocha and matcha; transparent, no text or logo.",
+    "source": "Built-in image generation",
+    "runtimeDimensions": "400x267"
+  }
+]
