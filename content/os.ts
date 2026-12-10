@@ -28,6 +28,9 @@ export const wallpapers=[
  {id:'rain',name:'Rainy Mocha',description:'Rain on the studio window, warm lamps inside.'},
  {id:'midnight',name:'Midnight Studio',description:'Moonlight and quiet electronic signals.'},
  {id:'universe',name:'Connected Universe',description:'A constellation of circuits and moving packets.'},
+ {id:'cherry',name:'Cherry Blossom',description:'A peaceful spring landscape.'},
+ {id:'forest',name:'Sunlit Forest',description:'A winding path beneath a green canopy.'},
+ {id:'lake',name:'Moonlit Lake',description:'A quiet lake beneath the moon.'},
 ] as const;
 export type WallpaperId=typeof wallpapers[number]['id'];
 export const widgetNames=['clock','notes','music','progress','project','learning'] as const;

@@ -18,6 +18,7 @@ import '@/styles/gourios-icons-clean.css';
 import '@/styles/career-premium.css';
 import '@/styles/projects-premium.css';
 import '@/styles/gpos-studio.css';
+import '@/styles/wardrobe-settings-premium.css';
 import { Shell } from '@/components/shell';
 import { profile } from '@/content/portfolio';
 import { isPublic, siteUrl } from '@/lib/site';
